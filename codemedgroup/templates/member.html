@@ -265,7 +265,7 @@ function renderProfile(d, age, sex, plan, inputCodes) {
   const demoRaf   = (raf.demographic_raf || 0).toFixed(4);
   const hccRaf    = (raf.hcc_raf || 0).toFixed(4);
   const intRaf    = (raf.interaction_raf || 0).toFixed(4);
-  const normF     = raf.normalization_factor || 1.067;
+  const normF     = raf.normalization_factor || 1.079;
   const planLabel = plan === 'pace' ? 'PACE' : 'Non-PACE MA';
 
   const suppressed = new Set((raf.suppressed_hccs || []).map(s => s.hcc || s));
@@ -296,7 +296,7 @@ function renderProfile(d, age, sex, plan, inputCodes) {
   // Interaction rows
   const intRows = interactions.map(i =>
     `<div class="ix-row">
-      <div class="ix-pair">HCC ${i.hcc1} × ${i.hcc2}</div>
+      <div class="ix-pair">${i.hcc1 ? `HCC ${i.hcc1} × HCC ${i.hcc2}` : "HCC count"}</div>
       <div class="ix-desc">${i.description || ''}</div>
       <div class="ix-raf">+${(i.raf || 0).toFixed(4)}</div>
     </div>`
@@ -354,7 +354,7 @@ function renderProfile(d, age, sex, plan, inputCodes) {
           <div class="raf-display">
             <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:4px">ADJUSTED RAF (post-norm + coding adj)</div>
             <div class="raf-adj">${adjRaf}</div>
-            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">× ${normF} norm · × 0.941 coding adj (5.90%)</div>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">÷ ${normF} norm · × 0.941 coding adj (5.90%)</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
             ${[

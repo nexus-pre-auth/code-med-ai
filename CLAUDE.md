@@ -14,11 +14,11 @@ It is NOT a general-purpose chatbot. Every response must be grounded in CMS poli
 ## Key Files
 ```
 app.py                        # Flask entry point — ALL routes, RAG engine, V28 lookup
-data/build_seed_db.py         # Schema creation + seed data (run once to init DB)
-data/v28_hcc_categories.py    # 115 HCCs, hierarchy rules, interaction pairs, RAF simulation
-data/v28_hcc_expanded.py      # ~400 ICD-10 → HCC mappings (expanded coverage)
-data/ingest.py                # Data pipeline: JSON/CSV/HIPAA/FTS rebuild
-data/cms_zip_ingest.py        # Official CMS ICD-10 ZIP parser and importer
+data/build_seed_db.py         # Runs on every deploy: schema, keys from env, then the data sync. Never wipes data
+data/govdata_sync.py          # THE ONLY way government data gets in: Nexus Government Data API bulk feeds
+data/official/                # Snapshot of those feeds (V28 model + mapping) for when the API isn't set up
+data/v28_hcc_categories.py    # Hierarchy, interactions, RAF score. Every number is read from data/official/
+data/ingest.py                # Payer policies and HIPAA files you supply (not CMS data)
 data/hcc_mapper.py            # ComboCodeEnforcer — fragmented coding detection
 data/clinical_scenarios.jsonl # 8-module clinical intelligence for RAG enrichment
 templates/                    # 18 Jinja2 templates (landing, dashboard, chat, v28, etc.)
@@ -34,14 +34,19 @@ static/js/portal.js           # Frontend for all portal tools
 5. **RAPS is deprecated for non-PACE plans** — Non-PACE MA plans must use EDR only since 1/1/2024. PACE still accepts RAPS for V22 (90%) portion.
 6. **Upgrade suggestions for REJECTED codes must sort by payment_tier** — Order: critical > high > medium > standard.
 
-## CMS V28 Model — 2026 Facts
-- Non-PACE MA: 100% V28, EDR+FFS only
-- PACE: 10% V28 + 90% V22
-- 115 payment HCCs (up from 86 in V24)
-- 7,770 ICD-10 codes mapped (down from 9,797 in V24)
-- Normalization factor: V28 Part C = 1.067
-- MA Coding Intensity Adjustment: −5.90% statutory reduction
-- Net effect on avg plan: −3.01% risk score, but +5.06% net MA payment
+## Official data
+- Flow: CMS -> nexus-gov-data-api -> `data/govdata_sync.py` -> CodeMed -> connected products
+- Never type a policy, mapping, weight or rule into this repo. If a number is wrong, fix it in the gov API
+- CodeMed serves RxRCM, Lavidas, ShadowInspector, ElderlyAI and PA Submission Integrity.
+  MedBlueprints is a separate business and must never be connected
+- A diagnosis can count toward two HCCs: score with `v28_hccs`, never `v28_hcc`
+- No policy found means say so. Never fall back to "general guidelines"
+
+## CMS V28 Model — 2027
+- Non-PACE MA: 100% V28, EDR+FFS only. PACE: 50% V28 + 50% V22
+- 115 payment HCCs
+- Payment score = raw / 1.079 x (1 - 0.059). The normalization factor DIVIDES
+- Source: CMS "Calendar Year 2027 Risk Adjustment Implementation Information"
 
 ## V28 Lookup — Statuses
 - `VALID`: v28_pays == 1 — maps to a paying HCC in V28
@@ -51,12 +56,15 @@ static/js/portal.js           # Frontend for all portal tools
 
 ## Database Tables (nexusauth.db)
 ```
-documents           — 17+ CMS LCDs/NCDs (coverage policies, indications, coding guidance)
+documents           — CMS LCDs, NCDs and billing articles in force
 documents_fts       — FTS5 virtual table for corpus search
 hipaa_corpus        — HIPAA reference documents
 hipaa_fts           — FTS5 for HIPAA docs
-v28_hcc_codes       — ~400+ ICD-10 → V28 HCC mappings
+v28_hcc_codes       — CMS's ICD-10 → V28/V24 mapping
 v28_hcc_categories  — 115 HCCs with RAF weights, hierarchy metadata
+policy_codes        — Which diagnoses each article lists as supporting or not supporting coverage
+policy_groups       — CMS instructions for each of those lists
+data_sources        — When each official dataset was fetched and loaded
 v28_eligible_cpt    — Encounter-eligible CPT/HCPCS codes
 cms_model_config    — 2026 normalization factors & MA coding adjustment (53 keys)
 api_keys            — API customers (hashed keys, tier, usage)
@@ -71,14 +79,9 @@ clinical_scenarios  — 8-module clinical intelligence for RAG (see data/clinica
 - **`@require_api_key`** decorator: validates key, checks rate limit, logs to audit_log
 - **`@login_required`** decorator: redirects to /login if REQUIRE_AUTH=true and no session
 
-## ComboCodeEnforcer (data/hcc_mapper.py)
-Detects fragmented coding patterns and returns `combo_warning` on V28 results.
-Top patterns:
-- I10 + N18.x → I12.x (hypertensive CKD)
-- I10 + I50.x → I11.x (hypertensive heart disease with heart failure)
-- I10 + N18.x + I50.x → I13.x (hypertensive heart and CKD)
-- E11.x (unspecified/multiple DM codes) → most specific E11.xx
-- Z87.39 (personal history of other musculoskeletal) alone → no HCC value, add current condition
+## Combination codes (data/hcc_mapper.py)
+`check_combinations()` covers only rules in the ICD-10-CM Official Guidelines: hypertension with
+CKD and/or heart failure (I.C.9.a), and diabetes with CKD (I.A.15). Returned as `combination_codes`.
 
 ## RADV Risk Flags (on V28 batch results)
 - `HIGH`: "History of" prefix without current treatment evidence, acute-only conditions (e.g., pneumonia after discharge), unlinked assessments (listed but not addressed)
@@ -93,9 +96,12 @@ Modules: DM/complications, fragmented coding, specificity, RADV, encounters, int
 ```bash
 SECRET_KEY          # Flask session secret (auto-generated if missing)
 ANTHROPIC_API_KEY   # Required for AI features
-DB_PATH             # Default: data/nexusauth.db
+DB_PATH             # Default: data/nexusauth.db. On Railway, point it at a volume or accounts are lost on deploy
 DEMO_API_KEY        # Optional demo key (32+ random chars); blank = no demo key
 ADMIN_TOKEN         # Required to create API keys at /portal/key/create; blank = disabled
+GOVDATA_API_URL     # Nexus Government Data API address
+GOVDATA_API_KEY     # Its service key (needs the "bulk" scope)
+SERVICE_API_KEYS    # Keys for connected products: "rxrcm:<key>,lavidas:<key>"
 REQUIRE_AUTH        # "true" to enforce portal login
 PORT                # Default: 5000
 ```

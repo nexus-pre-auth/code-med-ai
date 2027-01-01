@@ -254,8 +254,8 @@ function renderResult(d, plan, age, sex) {
   // Summary stats
   const suppressedCount = (d.suppressed_hccs || []).length;
   const interactionBonus = (d.interaction_raf || 0).toFixed(4);
-  const normFactor = d.normalization_factor || 1.067;
-  const planLabel  = plan === 'pace' ? 'PACE (10% V28 + 90% V22)' : 'Non-PACE MA (100% V28)';
+  const normFactor = d.normalization_factor || 1.079;
+  const planLabel  = plan === 'pace' ? 'PACE: V28 half only (2027 pays 50% V28 + 50% V22)' : 'Non-PACE MA (100% V28)';
 
   // HCC rows — kept
   const keptRows = (d.hcc_details || []).map(h => `
@@ -277,7 +277,7 @@ function renderResult(d, plan, age, sex) {
   // Interaction rows
   const interactionRows = (d.interactions || []).map(i => `
     <div class="interaction-row">
-      <div class="interaction-pair">HCC ${i.hcc1} × HCC ${i.hcc2}</div>
+      <div class="interaction-pair">${i.hcc1 ? `HCC ${i.hcc1} × HCC ${i.hcc2}` : "HCC count"}</div>
       <div class="interaction-desc">${i.description || 'Comorbidity interaction bonus'}</div>
       <div class="interaction-raf">+${(i.raf || 0).toFixed(4)}</div>
     </div>`).join('');
@@ -301,7 +301,7 @@ function renderResult(d, plan, age, sex) {
           <div class="raf-score-adj-label">Adjusted RAF (post-normalization &amp; coding adj)</div>
           <div class="raf-score-adj">${adjRaf.toFixed(4)}</div>
           <div style="margin-top:4px;font-size:11px;color:var(--muted);font-family:var(--mono)">
-            × ${normFactor} norm · × 0.941 coding adj (5.90%)
+            ÷ ${normFactor} norm · × 0.941 coding adj (5.90%)
           </div>
         </div>
       </div>
@@ -310,7 +310,7 @@ function renderResult(d, plan, age, sex) {
         + <span class="hl">${hccRaf.toFixed(4)}</span> HCC weights
         + <span class="hl">${intRaf.toFixed(4)}</span> interactions
         = <span class="hl">${totalRaf.toFixed(4)}</span> raw RAF
-        × <span class="hl-cyan">${normFactor}</span> norm
+        ÷ <span class="hl-cyan">${normFactor}</span> norm
         × <span class="hl-cyan">0.941</span> coding adj
         = <span class="hl-cyan">${adjRaf.toFixed(4)}</span> adjusted RAF
       </div>
