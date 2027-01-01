@@ -4,7 +4,7 @@ Layer 2: Regulatory Intelligence API
 Layer 1: NexusAuth RCM Portal
 Layer 0: Public Landing + Auth
 """
-import os, re, json, sqlite3, hashlib, secrets, time, logging
+import os, re, json, sqlite3, hashlib, hmac, secrets, time, logging
 from datetime import datetime
 from functools import wraps
 from pathlib import Path
@@ -1093,6 +1093,11 @@ def portal_docs():
 
 @app.route("/portal/key/create", methods=["POST"])
 def create_key():
+    # Keys can be any tier, so only the owner may create them. Off unless ADMIN_TOKEN is set.
+    admin = os.environ.get("ADMIN_TOKEN", "")
+    given = request.headers.get("X-Admin-Token", "")
+    if not admin or not hmac.compare_digest(given.encode(), admin.encode()):
+        return jsonify({"error":"Admin token required to create API keys"}), 403
     name = request.form.get("name","").strip() or "New Customer"
     tier = request.form.get("tier","demo")
     if tier not in TIERS: tier = "demo"

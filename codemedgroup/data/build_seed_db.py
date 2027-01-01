@@ -3,7 +3,7 @@ CodeMed Group — Database Builder
 Run once: python data/build_seed_db.py
 Builds nexusauth.db with schema + seeded CMS LCD/NCD data + V28 codes
 """
-import sys, sqlite3, json, hashlib, secrets
+import os, sys, sqlite3, json, hashlib, secrets
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -1354,14 +1354,26 @@ def build():
             VALUES (?,?,?,?,?)
         """, (config_year, config_key, config_value, description, source))
 
-    # Seed a demo API key
-    import secrets as s
-    demo_key = "cmg_demo_key_replace_in_production"
-    key_hash = hashlib.sha256(demo_key.encode()).hexdigest()
-    conn.execute("""
-        INSERT OR IGNORE INTO api_keys (key_hash, customer_name, tier, notes)
-        VALUES (?, 'CodeMed Demo', 'demo', 'Built-in demo key for testing')
-    """, (key_hash,))
+    # Revoke the demo key that used to be written in this file. It was public,
+    # so it must never work again, including on databases built before this change.
+    revoked_hash = "8d5ac26ef32f60b78abb1278abd2ed6652a57fe0f9e005d83ec93b39d075c51c"
+    conn.execute("UPDATE api_keys SET active=0, notes='Revoked: key was public' WHERE key_hash=?",
+                 (revoked_hash,))
+
+    # Optional demo key. Set DEMO_API_KEY to a long random value, never commit it.
+    demo_key = os.environ.get("DEMO_API_KEY", "").strip()
+    demo_hash = hashlib.sha256(demo_key.encode()).hexdigest() if demo_key else ""
+    # Changing or removing DEMO_API_KEY switches the previous demo key off.
+    conn.execute("UPDATE api_keys SET active=0 WHERE notes='Demo key from DEMO_API_KEY' AND key_hash<>?",
+                 (demo_hash,))
+    if demo_key:
+        if len(demo_key) < 32 or demo_hash == revoked_hash:
+            raise SystemExit("DEMO_API_KEY must be a new random value of at least 32 characters.")
+        conn.execute("""
+            INSERT INTO api_keys (key_hash, customer_name, tier, notes)
+            VALUES (?, 'CodeMed Demo', 'demo', 'Demo key from DEMO_API_KEY')
+            ON CONFLICT(key_hash) DO UPDATE SET active=1
+        """, (demo_hash,))
 
     conn.commit()
     conn.close()
@@ -1373,7 +1385,7 @@ def build():
     print(f"✅ nexusauth.db built at {DB_PATH}")
     print(f"   {len(DOCUMENTS)} LCD/NCD documents")
     print(f"   {v28_total} V28 HCC codes ({v28_rejected} rejected in V28)")
-    print(f"   Demo API key: {demo_key}")
+    print(f"   Demo API key: {'enabled from DEMO_API_KEY' if demo_key else 'none'}")
 
 if __name__ == "__main__":
     build()
