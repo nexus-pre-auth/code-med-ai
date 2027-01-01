@@ -60,8 +60,9 @@ v28_hcc_categories  — 115 HCCs with RAF weights, hierarchy metadata
 v28_eligible_cpt    — Encounter-eligible CPT/HCPCS codes
 cms_model_config    — 2026 and 2027 normalization factors, MA coding adjustment
 api_keys            — API customers (hashed keys, tier, usage)
-audit_log           — API calls, contact forms, user sessions
-users               — Portal user accounts (email, name, bcrypt hash)
+audit_log           — API calls, AI requests, failed logins
+leads               — Contact form messages, shown at /admin/leads
+users               — Portal user accounts (email, name, salted hash)
 clinical_scenarios  — 8-module clinical intelligence for RAG (see data/clinical_scenarios.jsonl)
 ```
 
@@ -70,6 +71,7 @@ clinical_scenarios  — 8-module clinical intelligence for RAG (see data/clinica
 - **Portal**: Session-based login, on by default; `REQUIRE_AUTH=false` turns it off for local development
 - **`@require_api_key`** decorator: validates key, checks rate limit, logs to audit_log
 - **`@login_required`** decorator: redirects pages to /login and returns 401 for /portal/ calls when signed out
+- **`@ai_endpoint`**: REQUIRED on every route that calls `call_claude()` — blocks SSNs/MBIs and enforces daily limits
 
 ## ComboCodeEnforcer (data/hcc_mapper.py)
 Detects fragmented coding patterns and returns `combo_warning` on V28 results.
@@ -96,6 +98,8 @@ CLAUDE_MODEL        # Default: claude-sonnet-5-6
 ANTHROPIC_API_KEY   # Required for AI features
 DB_PATH             # Default: data/nexusauth.db
 REQUIRE_AUTH        # Login is required unless "false"
+ADMIN_PASSWORD      # Enables /admin/leads; the page is 404 when unset
+AI_DAILY_LIMIT_PER_USER / AI_DAILY_LIMIT_TOTAL  # Defaults: 50 / 500
 PORT                # Default: 5000
 ```
 

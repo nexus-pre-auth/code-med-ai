@@ -41,7 +41,7 @@ a:hover{text-decoration:underline}
   <h2>Information We Collect</h2>
   <p>We collect the following categories of information:</p>
   <ul>
-    <li><strong>Account information:</strong> Name, email address, company name, and password (stored as a bcrypt hash — we never store plaintext passwords).</li>
+    <li><strong>Account information:</strong> Name, email address, company name, and password (stored as a salted hash — we never store plaintext passwords).</li>
     <li><strong>API usage data:</strong> API key identifiers (hashed), request timestamps, query text (for audit logging), response times, and IP addresses.</li>
     <li><strong>Contact form submissions:</strong> Name, email, company, and message content submitted via our contact form.</li>
     <li><strong>Session data:</strong> Browser session tokens used to maintain your logged-in state.</li>
@@ -71,7 +71,7 @@ a:hover{text-decoration:underline}
   <p>We implement appropriate technical and organizational measures to protect your information, including hashed passwords, HTTPS encryption in transit, and access controls. However, no system is perfectly secure.</p>
 
   <h2>Cookies and Sessions</h2>
-  <p>We use server-side sessions (Flask sessions) to maintain your authentication state. No third-party tracking cookies are used on the platform.</p>
+  <p>We use a signed session cookie to maintain your authentication state. No third-party tracking cookies are used on the platform.</p>
 
   <h2>Your Rights</h2>
   <p>You may request access to, correction of, or deletion of your account data by contacting us at <a href="mailto:privacy@codemedgroup.com">privacy@codemedgroup.com</a>.</p>

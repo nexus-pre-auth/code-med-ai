@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Leads — CodeMed Group</title>
+<style>
+body{background:#06080D;color:#E2E8F0;font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}
+.lead{background:#0C0F17;border:1px solid #1E2435;border-radius:10px;padding:16px;margin:12px 0}
+.meta{color:#94A3B8;font-size:14px}a{color:#3B82F6}p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<h1>Leads ({{ leads|length }})</h1>
+{% for l in leads %}
+<div class="lead"><strong>{{ l.name }}</strong>{% if l.company %} · {{ l.company }}{% endif %}
+<div class="meta"><a href="mailto:{{ l.email }}">{{ l.email }}</a> · {{ l.plan or "general" }} · {{ l.created_at }} UTC</div>
+<p>{{ l.message or "No message" }}</p></div>
+{% else %}<p>No leads yet.</p>{% endfor %}
+</body></html>

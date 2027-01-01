@@ -139,3 +139,81 @@ def test_no_hipaa_compliance_claims(client):
     assert "hipaa_compliant" not in client.get("/api/v1/status").get_json()
     for page in (ROOT / "templates").glob("*.html"):
         assert "HIPAA Compliant" not in page.read_text(), page.name
+
+
+def fake_ai(app, monkeypatch, reply="Answer", sent=None):
+    class Messages:
+        def create(self, **k):
+            if sent is not None:
+                sent.update(k)
+            return type("R", (), {"content": [{"type": "text", "text": reply}]})
+    monkeypatch.setattr(app, "get_claude_client", lambda: type("C", (), {"messages": Messages()}))
+
+
+def test_ai_daily_limits(app, client, monkeypatch):
+    fake_ai(app, monkeypatch)
+    with client.session_transaction() as s:
+        s["user_id"] = 901
+    monkeypatch.setattr(app, "AI_DAILY_LIMIT_PER_USER", 2)
+    codes = [client.post("/portal/chat", json={"query": "What is HCC 37?"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]
+    monkeypatch.setattr(app, "AI_DAILY_LIMIT_PER_USER", 99)
+    monkeypatch.setattr(app, "AI_DAILY_LIMIT_TOTAL", 1)
+    assert client.post("/portal/chat", json={"query": "q"}).status_code == 429
+
+
+@pytest.mark.parametrize("text,blocked", [
+    ("SSN 123-45-6789", True), ("member 1EG4-TE5-MK73", True), ("member 1eg4te5mk73", True),
+    ("Does E11.311 map to HCC 37 with CPT 99214?", False), ("LCD L38226, call 310-555-0199", False),
+])
+def test_patient_identifiers_never_reach_ai(app, client, monkeypatch, text, blocked):
+    sent = {}
+    fake_ai(app, monkeypatch, sent=sent)
+    with client.session_transaction() as s:
+        s["user_id"] = 902
+    r = client.post("/portal/chat", json={"query": text})
+    assert (r.status_code == 400) is blocked and bool(sent) is not blocked
+
+
+def test_history_is_valid_for_the_api(app, monkeypatch):
+    sent = {}
+    fake_ai(app, monkeypatch, sent=sent)
+    turns = [{"role": r, "content": str(i)} for i, r in enumerate(["assistant", "user", "assistant", "user"])]
+    app.call_claude("now", turns)
+    assert [m["role"] for m in sent["messages"]] == ["user", "assistant", "user"]
+
+
+def test_ai_failure_is_an_error_not_an_answer(app, client, monkeypatch):
+    fake_ai(app, monkeypatch, reply="")
+    with client.session_transaction() as s:
+        s["user_id"] = 903
+    r = client.post("/portal/chat", json={"query": "q"})
+    assert r.status_code == 503 and "answer" not in r.get_json()
+
+
+def test_leads(app, client, monkeypatch):
+    assert client.get("/admin/leads").status_code == 404
+    monkeypatch.setenv("ADMIN_PASSWORD", "pw")
+    form = {"name": "<b>Jo</b>", "email": "jo@example.com", "message": "Demo please"}
+    assert client.post("/contact", data=form).status_code == 200
+    assert client.post("/contact", data={"name": "x"}).status_code == 400
+    assert client.get("/admin/leads").status_code == 401
+    assert client.get("/admin/leads", auth=("a", "wrong")).status_code == 401
+    page = client.get("/admin/leads", auth=("a", "pw"))
+    assert b"jo@example.com" in page.data and b"<b>Jo" not in page.data
+
+
+def test_login_throttle(app):
+    c = app.app.test_client()
+    form = {"email": "victim@example.com", "password": "wrong"}
+    assert [c.post("/login", data=form).status_code for _ in range(11)] == [200] * 10 + [429]
+
+
+def test_key_limits(app, client, monkeypatch):
+    with client.session_transaction() as s:
+        s["user_id"] = 904
+    made = [client.post("/portal/key/create", data={"name": "k"}) for _ in range(4)]
+    assert [r.status_code for r in made] == [200, 200, 200, 400]
+    monkeypatch.setitem(app.TIERS, "demo", {"rpm": 99, "monthly": 1, "price": 0})
+    h = {"X-API-Key": made[0].get_json()["api_key"]}
+    assert [client.get("/api/v1/v28/lookup?code=I10", headers=h).status_code for _ in range(2)] == [200, 429]

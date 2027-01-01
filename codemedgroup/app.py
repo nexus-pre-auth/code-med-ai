@@ -5,10 +5,11 @@ Layer 1: NexusAuth RCM Portal
 Layer 0: Public Landing + Auth
 """
 import os, re, json, sqlite3, hashlib, secrets, time, logging
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
 from flask import Flask, request, jsonify, render_template, g, session, redirect, url_for, flash
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import generate_password_hash, check_password_hash
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -16,6 +17,15 @@ logger = logging.getLogger("codemedgroup")
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
+
+# Railway terminates TLS in front of the app; trust one proxy hop for the client IP
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=bool(os.environ.get("RAILWAY_ENVIRONMENT")),
+    MAX_CONTENT_LENGTH=256 * 1024,
+)
 
 BASE_DIR = Path(__file__).parent
 
@@ -50,6 +60,57 @@ TIERS = {
     "enterprise": {"rpm": 200, "monthly": 999999, "price": 10000},
 }
 
+# ── Usage limits, kept in the database so every worker shares them ──
+AI_DAILY_LIMIT_PER_USER = int(os.environ.get("AI_DAILY_LIMIT_PER_USER", "50"))
+AI_DAILY_LIMIT_TOTAL    = int(os.environ.get("AI_DAILY_LIMIT_TOTAL", "500"))
+
+def count_events(action: str, who: str = None, window: str = "-1 day", ip: str = None) -> int:
+    sql, args = "SELECT COUNT(*) FROM audit_log WHERE action=? AND created_at > datetime('now', ?)", [action, window]
+    if who is not None:
+        sql += " AND user_session=?"; args.append(who)
+    if ip is not None:
+        sql += " AND ip_address=?"; args.append(ip)
+    return get_db().execute(sql, args).fetchone()[0]
+
+def log_event(action: str, who: str) -> None:
+    db = get_db()
+    db.execute("INSERT INTO audit_log(action,resource_type,user_session,ip_address) VALUES(?,?,?,?)",
+               (action, request.endpoint, who, request.remote_addr))
+    db.commit()
+
+# Catches the two identifiers with a reliable format. Names and birth dates still rely on the user.
+PHI_PATTERNS = (
+    re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),  # SSN
+    re.compile(r"\b[1-9][AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d-?[AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d-?"
+               r"[AC-HJKMNP-RT-Y]{2}\d{2}\b", re.IGNORECASE),  # Medicare Beneficiary Identifier
+)
+
+def ai_endpoint(f):
+    """Guard routes that call the paid AI API: no patient identifiers, daily limits."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        text = request.get_data(as_text=True) + request.query_string.decode(errors="ignore")
+        if any(p.search(text) for p in PHI_PATTERNS):
+            return jsonify({"error": "This looks like it contains a patient identifier (SSN or Medicare number). "
+                                     "Remove it and try again."}), 400
+        who = f"key:{g.api_id}" if "api_id" in g else f"user:{session.get('user_id', 'local')}"
+        # API keys have their own monthly quota; the daily cap per account covers portal users
+        if "api_id" not in g and count_events("ai_request", who) >= AI_DAILY_LIMIT_PER_USER:
+            return jsonify({"error": "Daily AI limit reached. It resets within 24 hours."}), 429
+        if count_events("ai_request") >= AI_DAILY_LIMIT_TOTAL:
+            logger.error("AI_DAILY_LIMIT_TOTAL reached; AI requests are paused")
+            return jsonify({"error": "AI is at capacity right now. Please try again later."}), 429
+        log_event("ai_request", who)
+        return f(*args, **kwargs)
+    return decorated
+
+class AIUnavailable(Exception):
+    """The AI call failed; the message is safe to show to users."""
+
+@app.errorhandler(AIUnavailable)
+def ai_unavailable(e):
+    return jsonify({"error": str(e)}), 503
+
 # ── API Key middleware ────────────────────────────────────────
 def require_api_key(f):
     @wraps(f)
@@ -75,6 +136,8 @@ def require_api_key(f):
             _rate_store.pop(k, None)
         if _rate_store[bucket] > lim["rpm"]:
             return jsonify({"error":"Rate limit exceeded","rpm_limit":lim["rpm"],"upgrade":"https://codemedgroup.com/docs"}), 429
+        if count_events("api_request", str(row["id"]), "start of month") >= lim["monthly"]:
+            return jsonify({"error": "Monthly request limit reached", "monthly_limit": lim["monthly"]}), 429
         g.api_id       = row["id"]
         g.api_tier     = tier
         g.api_customer = row["customer_name"]
@@ -239,8 +302,13 @@ def call_claude(user_prompt: str, history: list = None) -> str:
     messages = []
     if history:
         for msg in history[-6:]:
-            if isinstance(msg, dict) and msg.get("role") in ("user", "assistant"):
-                messages.append({"role": msg["role"], "content": str(msg["content"])})
+            if isinstance(msg, dict) and msg.get("role") in ("user", "assistant") and msg.get("content"):
+                messages.append({"role": msg["role"], "content": str(msg["content"])[:8000]})
+        # The API needs the first turn to be the user's; the last one is re-sent below with context
+        while messages and messages[0]["role"] == "assistant":
+            messages.pop(0)
+        if messages and messages[-1]["role"] == "user":
+            messages.pop()
     messages.append({"role": "user", "content": user_prompt})
 
     if client is not None:
@@ -253,23 +321,28 @@ def call_claude(user_prompt: str, history: list = None) -> str:
                 system=RAG_SYSTEM,
                 messages=messages,
             )
-            return claude_text(response.content) or "No answer was returned. Please retry."
+            text = claude_text(response.content)
+            if not text:
+                raise AIUnavailable("No answer was returned. Please retry.")
+            return text
+        except AIUnavailable:
+            raise
         except _ant.AuthenticationError:
             logger.error("Claude authentication failed — check ANTHROPIC_API_KEY")
-            return "Authentication error. Verify your Anthropic API key."
+            raise AIUnavailable("AI is not configured correctly. Please contact support.")
         except _ant.RateLimitError:
             logger.warning("Claude rate limit hit")
-            return "Rate limit reached. Please retry in a moment."
+            raise AIUnavailable("AI is busy. Please retry in a moment.")
         except _ant.APIError as e:
             logger.error(f"Claude API error: {e}")
-            return "API error. Please retry."
+            raise AIUnavailable("AI request failed. Please retry.")
         except Exception as e:
             logger.error(f"Claude unexpected error: {e}")
-            return f"Unexpected error: {str(e)}"
+            raise AIUnavailable("AI request failed. Please retry.")
 
     # urllib fallback
     if not ANTHROPIC_API_KEY:
-        return "Claude API key not configured. Add ANTHROPIC_API_KEY to your .env file."
+        raise AIUnavailable("AI is not configured yet. Set ANTHROPIC_API_KEY.")
     import urllib.request, urllib.error
     payload = json.dumps({
         "model": CLAUDE_MODEL,
@@ -289,10 +362,10 @@ def call_claude(user_prompt: str, history: list = None) -> str:
     except urllib.error.HTTPError as e:
         err = e.read().decode()
         logger.error(f"Claude HTTP {e.code}: {err[:300]}")
-        return f"API error {e.code}. Check your API key."
+        raise AIUnavailable("AI request failed. Please retry.")
     except Exception as e:
         logger.error(f"Claude error: {e}")
-        return f"Connection error: {str(e)}"
+        raise AIUnavailable("AI request failed. Please retry.")
 
 # ── Response cache ────────────────────────────────────────────
 _query_cache: dict = {}
@@ -517,7 +590,12 @@ def estimate_raf(hccs: list, age: int, sex: str, plan: str) -> dict:
                         "and is not a full PACE payment score.")
     return sim
 
+def clean_code(code) -> str:
+    """Codes are echoed back into pages, so keep only characters a code can contain."""
+    return re.sub(r"[^A-Z0-9.]", "", str(code).upper())[:10]
+
 def v28_lookup(code: str) -> dict:
+    code = clean_code(code)
     db = get_db()
     r = db.execute("SELECT * FROM v28_hcc_codes WHERE icd10_code=?",(code.upper().strip(),)).fetchone()
     if not r:
@@ -549,7 +627,7 @@ def v28_lookup_batch(codes: list) -> list:
     """Batch version of v28_lookup — one DB round-trip for codes + one per unique REJECTED prefix."""
     if not codes:
         return []
-    codes_upper = [c.upper().strip() for c in codes]
+    codes_upper = [clean_code(c) for c in codes]
     db = get_db()
     placeholders = ",".join("?" * len(codes_upper))
     rows = db.execute(
@@ -678,18 +756,20 @@ def api_status():
             "ma_coding_adjustment": "5.90%",
         },
         "model": CLAUDE_MODEL,
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
     })
 
 @app.route("/api/v1/query", methods=["POST"])
 @require_api_key
+@ai_endpoint
 def api_query():
     data = request.get_json() or {}
     q = data.get("query","").strip()
     if not q: return jsonify({"error":"query required"}), 400
 
     ck = make_cache_key(q, g.api_tier, data.get("type"), data.get("payer"))
-    cached = cache_get(ck)
+    history = data.get("history", [])
+    cached = None if history else cache_get(ck)
     if cached:
         return jsonify({**cached, "cached": True})
 
@@ -712,7 +792,7 @@ def api_query():
             )
 
     prompt = f"Corpus context:\n{ctx}{v28_ctx}{hipaa_ctx}\n\nQuestion: {q}"
-    ans = call_claude(prompt, data.get("history", []))
+    ans = call_claude(prompt, history)
 
     result = {
         "answer": ans,
@@ -721,7 +801,8 @@ def api_query():
         "tier": g.api_tier,
         "model": CLAUDE_MODEL
     }
-    cache_set(ck, result)
+    if not history:
+        cache_set(ck, result)
     return jsonify(result)
 
 @app.route("/api/v1/v28/lookup")
@@ -950,6 +1031,7 @@ def api_v28_normalization():
 
 @app.route("/api/v1/v28/explain")
 @require_api_key
+@ai_endpoint
 def api_v28_explain():
     code = request.args.get("code","").strip().upper()
     if not code: return jsonify({"error":"code parameter required"}), 400
@@ -1043,6 +1125,7 @@ CRITICAL: Only cite policy IDs that appear in the POLICY CONTEXT above. Never fa
 
 @app.route("/api/v1/appeals/generate", methods=["POST"])
 @require_api_key
+@ai_endpoint
 def api_appeals():
     data = request.get_json() or {}
     for f in ["cpt_code","icd10_codes","denial_reason","payer","provider_name"]:
@@ -1129,7 +1212,10 @@ def create_key():
     raw  = f"cmg_{secrets.token_urlsafe(32)}"
     kh   = hashlib.sha256(raw.encode()).hexdigest()
     db   = get_db()
-    db.execute("INSERT INTO api_keys(key_hash,customer_name,tier) VALUES(?,?,?)",(kh,name,tier))
+    owner = f"user:{session.get('user_id', 'local')}"
+    if db.execute("SELECT COUNT(*) FROM api_keys WHERE notes=? AND active=1", (owner,)).fetchone()[0] >= 3:
+        return jsonify({"error": "You already have 3 API keys."}), 400
+    db.execute("INSERT INTO api_keys(key_hash,customer_name,tier,notes) VALUES(?,?,?,?)",(kh,name[:100],tier,owner))
     db.commit()
     return jsonify({"api_key":raw,"tier":tier,"customer":name,
         "warning":"Save this key — it will not be shown again.",
@@ -1137,6 +1223,7 @@ def create_key():
 
 @app.route("/portal/chat", methods=["POST"])
 @login_required
+@ai_endpoint
 def portal_chat_post():
     data = request.get_json() or {}
     q    = data.get("query","").strip()
@@ -1318,6 +1405,7 @@ def portal_radv_post():
 
 @app.route("/portal/v28/explain", methods=["POST"])
 @login_required
+@ai_endpoint
 def portal_v28_explain():
     data = request.get_json() or {}
     code = data.get("code","").strip().upper()
@@ -1343,6 +1431,7 @@ Explain: (1) What changed between V24 and V28, (2) revenue impact per member ann
 
 @app.route("/portal/appeals/generate", methods=["POST"])
 @login_required
+@ai_endpoint
 def portal_appeals_post():
     data   = request.get_json() or {}
     cpt    = data.get("cpt_code","")
@@ -1464,6 +1553,9 @@ def login_page():
     if request.method == "POST":
         email    = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+        if (count_events("login_failed", email, "-15 minutes") >= 10
+                or count_events("login_failed", window="-15 minutes", ip=request.remote_addr) >= 30):
+            return render_template("login.html", error="Too many attempts. Try again in 15 minutes."), 429
         try:
             ensure_users_table()
             db  = get_db()
@@ -1477,6 +1569,7 @@ def login_page():
                 if not next_url.startswith("/") or next_url.startswith("//"):
                     next_url = "/dashboard"
                 return redirect(next_url)
+            log_event("login_failed", email)
             error = "Invalid email or password."
         except Exception as e:
             logger.error(f"Login error: {e}")
@@ -1545,27 +1638,41 @@ def hipaa_page():
 
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
-    submitted = False
-    if request.method == "POST":
-        # Log the inquiry; in production wire to email / CRM
-        name    = request.form.get("name","").strip()
-        email   = request.form.get("email","").strip()
-        company = request.form.get("company","").strip()
-        message = request.form.get("message","").strip()
-        plan    = request.form.get("plan","general")
+    if request.method == "GET":
+        return render_template("contact.html", submitted=False)
+    field = lambda k, n: request.form.get(k, "").strip()[:n]
+    if count_events("contact_form", window="-1 hour", ip=request.remote_addr) >= 5:
+        return render_template("contact.html", submitted=False, error="Too many messages. Please try again later."), 429
+    if not field("name", 200) or "@" not in field("email", 200):
+        return render_template("contact.html", submitted=False, error="Please enter your name and a valid email."), 400
+    try:
         db = get_db()
-        try:
-            db.execute(
-                "INSERT INTO audit_log(action,resource_type,user_session,ip_address,query_text) VALUES(?,?,?,?,?)",
-                ("contact_form", "lead", email, request.remote_addr,
-                 f"{name} | {company} | {plan} | {message[:200]}")
-            )
-            db.commit()
-        except Exception:
-            pass
-        submitted = True
-        logger.info(f"Contact form: {name} <{email}> [{company}] — {plan}")
-    return render_template("contact.html", submitted=submitted)
+        db.execute("INSERT INTO leads(name,email,company,plan,message) VALUES(?,?,?,?,?)",
+                   (field("name", 200), field("email", 200), field("company", 200), field("plan", 50), field("message", 5000)))
+        log_event("contact_form", "lead")
+    except sqlite3.Error as e:
+        logger.error(f"Lead not saved: {e}")
+        return render_template("contact.html", submitted=False,
+                               error="Your message was not saved. Please email us instead."), 500
+    logger.info("New contact form lead saved")
+    return render_template("contact.html", submitted=True)
+
+@app.route("/admin/leads")
+def admin_leads():
+    """Contact form leads, newest first. Off until ADMIN_PASSWORD is set."""
+    expected = os.environ.get("ADMIN_PASSWORD", "")
+    if not expected:
+        return render_template("404.html"), 404
+    if count_events("admin_failed", window="-15 minutes") >= 10:
+        return "Too many attempts. Try again in 15 minutes.", 429
+    auth = request.authorization
+    given = (auth.password or "") if auth else ""
+    if not secrets.compare_digest(given.encode(), expected.encode()):
+        if given:
+            log_event("admin_failed", "admin")
+        return "Sign in required", 401, {"WWW-Authenticate": 'Basic realm="CodeMed admin"'}
+    rows = get_db().execute("SELECT * FROM leads ORDER BY id DESC LIMIT 500").fetchall()
+    return render_template("leads.html", leads=rows), 200, {"Cache-Control": "no-store"}
 
 # ════════════════════════════════════════════════════════════════
 # PORTAL — Rename / to /dashboard (add login_required gate)

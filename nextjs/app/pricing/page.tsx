@@ -184,42 +184,6 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Stats */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: 16,
-            marginBottom: 64,
-          }}
-        >
-          {[
-            { value: '94%', label: 'PA Approval Rate', sub: 'vs 71% industry avg' },
-            { value: '6.2h', label: 'PA Turnaround', sub: 'vs 4.8 day industry avg' },
-            { value: '$206K', label: 'Monthly Protected', sub: 'per avg practice' },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="card"
-              style={{ padding: '20px 24px', textAlign: 'center' }}
-            >
-              <div
-                style={{
-                  fontSize: 28,
-                  fontWeight: 900,
-                  color: 'var(--green)',
-                  fontFamily: 'IBM Plex Mono, monospace',
-                  marginBottom: 4,
-                }}
-              >
-                {stat.value}
-              </div>
-              <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 3 }}>{stat.label}</div>
-              <div style={{ fontSize: 11, color: 'var(--gray)' }}>{stat.sub}</div>
-            </div>
-          ))}
-        </div>
-
         {/* Founding member banner */}
         <div
           style={{
@@ -272,7 +236,7 @@ export default function PricingPage() {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  MOST POPULAR
+                  RECOMMENDED
                 </div>
               )}
 

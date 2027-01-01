@@ -68,6 +68,15 @@ export async function POST(req: NextRequest) {
 
   const { id, context, messages } = body
 
+  const { data: existing } = await supabaseAdmin
+    .from('chat_sessions')
+    .select('user_id')
+    .eq('id', id)
+    .maybeSingle()
+  if (existing && existing.user_id !== user.id) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+
   const { error } = await supabaseAdmin.from('chat_sessions').upsert({
     id,
     user_id: user.id,

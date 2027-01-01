@@ -213,7 +213,7 @@ async function lookupSingle() {
     let upgradesHtml = '';
     if (d.upgrade_suggestions && d.upgrade_suggestions.length) {
       upgradesHtml = `<div class="upgrades">
-        <div class="upgrade-title">⚡ Revenue-Preserving Upgrade Paths</div>
+        <div class="upgrade-title">Related V28 Codes to Check Against the Record</div>
         ${d.upgrade_suggestions.map(u => `
           <div class="upgrade-item" onclick="quickLookup('${u.icd10_code}')">
             <div class="upgrade-code">${u.icd10_code}</div>
@@ -221,7 +221,7 @@ async function lookupSingle() {
             ${getTierBadge(u.payment_tier)}
             <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">HCC ${u.v28_hcc}</span>
           </div>`).join('')}
-        <div style="font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono)">⚠ Upgrade only if clinically accurate and documented in the medical record.</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono)">⚠ Use only if clinically accurate and documented in the medical record.</div>
       </div>`;
     }
     res.innerHTML = `<div class="result-main">
@@ -291,7 +291,7 @@ async function runBatch() {
         <div class="card-header"><div class="card-title">Audit Results</div></div>
         <div style="overflow-x:auto">
           <table class="batch-table">
-            <thead><tr><th>Code</th><th>Description</th><th>V28 Status</th><th>HCC</th><th>Tier</th><th>Top Upgrade</th></tr></thead>
+            <thead><tr><th>Code</th><th>Description</th><th>V28 Status</th><th>HCC</th><th>Tier</th><th>Related Code</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>

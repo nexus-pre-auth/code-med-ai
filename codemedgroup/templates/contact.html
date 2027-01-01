@@ -79,6 +79,7 @@ select{cursor:pointer}
     </div>
     {% else %}
     <h2>Send us a message</h2>
+    {% if error %}<p role="alert" style="color:var(--red,#EF4444)">{{ error }}</p>{% endif %}
     <p>Demos, pricing, and technical questions welcome.</p>
     <form method="POST" action="/contact">
       <div class="form-row">

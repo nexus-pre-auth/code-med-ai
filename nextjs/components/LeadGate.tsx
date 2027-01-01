@@ -149,24 +149,6 @@ export default function LeadGate({ token, onComplete }: Props) {
             {loading ? 'Saving...' : 'Get Started'}
           </button>
         </form>
-
-        {/* Trust row */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: 20,
-            marginTop: 24,
-            paddingTop: 20,
-            borderTop: '1px solid var(--border)',
-          }}
-        >
-          {['94% PA Approval', '6.2h Turnaround'].map((item) => (
-            <div key={item} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 11, color: 'var(--green)', fontWeight: 600 }}>{item}</div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )

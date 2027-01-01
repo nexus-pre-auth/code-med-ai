@@ -213,33 +213,6 @@ export default function AuthForm() {
               : 'Sign In'}
           </button>
         </form>
-
-        {/* Stats row */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 8,
-            marginTop: 28,
-            paddingTop: 24,
-            borderTop: '1px solid var(--border)',
-          }}
-        >
-          {[
-            { value: '94%', label: 'Approval Rate' },
-            { value: '6.2h', label: 'PA Turnaround' },
-            { value: '$206K', label: 'Monthly Protected' },
-          ].map((stat) => (
-            <div key={stat.label} style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--green)', fontFamily: 'IBM Plex Mono, monospace' }}>
-                {stat.value}
-              </div>
-              <div style={{ fontSize: 10, color: 'var(--gray)', marginTop: 2, lineHeight: 1.3 }}>
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )

@@ -163,6 +163,19 @@ CREATE TABLE IF NOT EXISTS users (
     created_at   TEXT DEFAULT (datetime('now'))
 );
 
+-- Contact form submissions, shown at /admin/leads
+CREATE TABLE IF NOT EXISTS leads (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    name         TEXT NOT NULL,
+    email        TEXT NOT NULL,
+    company      TEXT,
+    plan         TEXT,
+    message      TEXT,
+    created_at   TEXT DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_action ON audit_log(action, created_at);
+
 -- Encounter-eligible CPT/HCPCS codes for V28 encounter filtering
 -- Loaded from CMS ZIP: 2026-medicare-advantage-risk-adjustment-eligible-cpt-hcpcs-codes.zip
 CREATE TABLE IF NOT EXISTS v28_eligible_cpt (
@@ -1165,7 +1178,7 @@ def load_icd10_rows():
 
 # Published in this repo's history, so it must never be accepted again.
 LEAKED_KEY_HASH = "8d5ac26ef32f60b78abb1278abd2ed6652a57fe0f9e005d83ec93b39d075c51c"
-ACCOUNT_TABLES = ("users", "api_keys", "audit_log")
+ACCOUNT_TABLES = ("users", "api_keys", "audit_log", "leads")
 
 
 def export_accounts():

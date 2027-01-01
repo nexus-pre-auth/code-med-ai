@@ -1,22 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase-server'
+import { requireAdmin } from '@/lib/admin'
 import { generateEmbedding } from '@/lib/embeddings'
 
 export async function POST(req: NextRequest) {
-  const authHeader = req.headers.get('authorization')
-  if (!authHeader?.startsWith('Bearer ')) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await requireAdmin(req))) {
+    return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
   }
-
-  const token = authHeader.replace('Bearer ', '')
   const supabaseAdmin = createAdminClient()
-
-  const {
-    data: { user },
-  } = await supabaseAdmin.auth.getUser(token)
-  if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
 
   let body: { id: string }
   try {

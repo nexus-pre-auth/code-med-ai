@@ -1,24 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase-server'
-
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim()).filter(Boolean)
-
-async function requireAdmin(req: NextRequest) {
-  const authHeader = req.headers.get('authorization')
-  if (!authHeader?.startsWith('Bearer ')) return null
-
-  const token = authHeader.replace('Bearer ', '')
-  const supabaseAdmin = createAdminClient()
-
-  const {
-    data: { user },
-  } = await supabaseAdmin.auth.getUser(token)
-
-  if (!user) return null
-  if (ADMIN_EMAILS.length > 0 && !ADMIN_EMAILS.includes(user.email || '')) return null
-
-  return user
-}
+import { requireAdmin } from '@/lib/admin'
 
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get('authorization')
