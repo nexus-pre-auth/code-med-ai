@@ -95,6 +95,7 @@ SECRET_KEY          # Flask session secret (auto-generated if missing)
 ANTHROPIC_API_KEY   # Required for AI features
 DB_PATH             # Default: data/nexusauth.db
 DEMO_API_KEY        # Optional demo key (32+ random chars); blank = no demo key
+ADMIN_TOKEN         # Required to create API keys at /portal/key/create; blank = disabled
 REQUIRE_AUTH        # "true" to enforce portal login
 PORT                # Default: 5000
 ```

@@ -289,6 +289,7 @@ curl -X POST https://codemedgroup.com/api/v1/query \
         <div id="key-reveal" class="key-reveal"></div>
         <div class="key-form">
           <input type="text" id="key-name" placeholder="Customer / organization name">
+          <input type="password" id="admin-token" placeholder="Admin token" autocomplete="off">
           <select id="key-tier">
             {% for tier_id in tiers %}
             <option value="{{ tier_id }}">{{ tier_id | capitalize }}</option>
@@ -335,8 +336,9 @@ async function createKey() {
   const fd = new FormData();
   fd.append('name', name); fd.append('tier', tier);
   try {
-    const r = await fetch('/portal/key/create', {method:'POST', body: fd});
+    const r = await fetch('/portal/key/create', {method:'POST', body: fd, headers: {'X-Admin-Token': document.getElementById('admin-token').value}});
     const d = await r.json();
+    if (d.error) { alert(d.error); return; }
     if (d.api_key) {
       const reveal = document.getElementById('key-reveal');
       reveal.style.display = 'block';
