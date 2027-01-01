@@ -218,7 +218,7 @@ export default function AuthForm() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: 8,
             marginTop: 28,
             paddingTop: 24,
@@ -229,7 +229,6 @@ export default function AuthForm() {
             { value: '94%', label: 'Approval Rate' },
             { value: '6.2h', label: 'PA Turnaround' },
             { value: '$206K', label: 'Monthly Protected' },
-            { value: 'HIPAA', label: 'Compliant' },
           ].map((stat) => (
             <div key={stat.label} style={{ textAlign: 'center' }}>
               <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--green)', fontFamily: 'IBM Plex Mono, monospace' }}>

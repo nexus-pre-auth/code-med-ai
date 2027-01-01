@@ -133,3 +133,9 @@ def test_answers_skip_thinking_blocks(app, monkeypatch):
 def test_pages_render(client):
     for path in ("/", "/dashboard", "/chat", "/v28", "/raf", "/radv", "/member", "/appeals", "/docs"):
         assert client.get(path).status_code == 200, path
+
+
+def test_no_hipaa_compliance_claims(client):
+    assert "hipaa_compliant" not in client.get("/api/v1/status").get_json()
+    for page in (ROOT / "templates").glob("*.html"):
+        assert "HIPAA Compliant" not in page.read_text(), page.name

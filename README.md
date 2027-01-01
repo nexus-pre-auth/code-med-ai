@@ -1,6 +1,6 @@
 # CodeMed AI: V28 HCC Risk Adjustment & Medical Billing Intelligence
 
-CodeMed AI is a HIPAA-aware platform powered by the Codemed LLM, designed to provide intelligent insights for V28 HCC risk adjustment and medical billing. It offers a suite of tools for healthcare professionals to navigate the complexities of medical coding and compliance.
+CodeMed AI is a platform powered by the Codemed LLM, designed to provide intelligent insights for V28 HCC risk adjustment and medical billing. It offers a suite of tools for healthcare professionals to navigate the complexities of medical coding and compliance.
 
 ## Key Features
 

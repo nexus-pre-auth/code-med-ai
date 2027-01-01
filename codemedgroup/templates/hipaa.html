@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIPAA Compliance Statement — CodeMed Group</title>
+<title>HIPAA and Patient Data — CodeMed Group</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -47,16 +47,9 @@ td strong{font-size:13px}
   <a href="/">← Back to home</a>
 </div>
 <div class="content">
-  <p class="meta">Last updated: March 2025</p>
-  <h1>HIPAA Compliance Statement</h1>
-  <p>This document describes CodeMed Group's approach to HIPAA compliance, the data we handle, how we protect it, and what is required from customers who may handle Protected Health Information (PHI) in connection with our platform.</p>
-
-  <div class="badge-row">
-    <div class="badge"><span class="badge-dot"></span> BAA Available on Growth &amp; Enterprise</div>
-    <div class="badge"><span class="badge-dot blue"></span> HTTPS / TLS 1.2+ Enforced</div>
-    <div class="badge"><span class="badge-dot yellow"></span> No PHI by Default</div>
-    <div class="badge"><span class="badge-dot"></span> Audit Logging Enabled</div>
-  </div>
+  <p class="meta">Last updated: January 2027</p>
+  <h1>HIPAA and Patient Data</h1>
+  <p>CodeMed Group does not claim HIPAA compliance or certification. Do not submit Protected Health Information (PHI) unless you have a signed Business Associate Agreement (BAA) with us.</p>
 
   <div class="divider"></div>
 
@@ -118,13 +111,11 @@ td strong{font-size:13px}
     <p>To request a BAA, contact us at <a href="mailto:compliance@codemedgroup.com">compliance@codemedgroup.com</a> or via our <a href="/contact">contact form</a>. Do not submit PHI before receiving a signed BAA.</p>
   </div>
 
-  <h2>Technical Safeguards</h2>
+  <h2>How the Platform Handles Data</h2>
   <ul>
-    <li><strong>Encryption in transit:</strong> All connections use HTTPS with TLS 1.2 or higher. HTTP requests are redirected to HTTPS.</li>
-    <li><strong>Encryption at rest:</strong> Data stored in SQLite databases on Railway infrastructure is encrypted at the filesystem level.</li>
-    <li><strong>Access controls:</strong> API keys are hashed (SHA-256) before storage. Passwords are hashed using bcrypt. Session tokens are server-side and expire on logout.</li>
-    <li><strong>Audit logging:</strong> All API requests, including query text, API key identifier, IP address, timestamp, and response latency, are logged in the audit_log table for up to 90 days.</li>
-    <li><strong>Minimum necessary:</strong> The platform does not request or require PHI for its core functions. Users are instructed not to submit PHI without a BAA.</li>
+    <li><strong>API keys and passwords</strong> are stored as hashes, not in plain text.</li>
+    <li><strong>API requests</strong> are logged with the endpoint, key, IP address and time.</li>
+    <li><strong>PHI</strong> is not needed for any core function.</li>
   </ul>
 
   <h2>Subprocessors and Third-Party Data Sharing</h2>
@@ -132,15 +123,6 @@ td strong{font-size:13px}
   <ul>
     <li><strong>Anthropic PBC:</strong> Query text is sent to Anthropic's Claude API to generate coding and compliance guidance. Anthropic's data processing terms govern their handling. Under default API terms, Anthropic does not train on API inputs. For customers requiring formal data processing agreements with Anthropic, please contact us.</li>
     <li><strong>Railway (Infrastructure):</strong> Application hosting and database storage. Data residency: United States.</li>
-  </ul>
-
-  <h2>Administrative Safeguards</h2>
-  <ul>
-    <li>Workforce training on PHI handling and HIPAA obligations</li>
-    <li>Designated Privacy Officer responsible for compliance oversight</li>
-    <li>Incident response procedures for potential PHI breaches</li>
-    <li>Vendor assessment process for evaluating subprocessor security posture</li>
-    <li>Annual review of this compliance statement and technical controls</li>
   </ul>
 
   <h2>Breach Notification</h2>

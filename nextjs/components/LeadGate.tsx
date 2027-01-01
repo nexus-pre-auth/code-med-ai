@@ -161,7 +161,7 @@ export default function LeadGate({ token, onComplete }: Props) {
             borderTop: '1px solid var(--border)',
           }}
         >
-          {['HIPAA Aware', '94% PA Approval', '6.2h Turnaround'].map((item) => (
+          {['94% PA Approval', '6.2h Turnaround'].map((item) => (
             <div key={item} style={{ textAlign: 'center' }}>
               <div style={{ fontSize: 11, color: 'var(--green)', fontWeight: 600 }}>{item}</div>
             </div>

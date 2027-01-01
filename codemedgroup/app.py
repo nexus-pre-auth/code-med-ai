@@ -678,7 +678,6 @@ def api_status():
             "ma_coding_adjustment": "5.90%",
         },
         "model": CLAUDE_MODEL,
-        "hipaa_compliant": True,
         "timestamp": datetime.utcnow().isoformat() + "Z",
     })
 

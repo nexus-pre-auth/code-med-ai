@@ -1,7 +1,7 @@
 # CodeMed AI — Project Context for Claude Code
 
 ## Project Overview
-CodeMed AI is a **HIPAA-aware V28 HCC risk adjustment and medical billing intelligence platform**.
+CodeMed AI is a **V28 HCC risk adjustment and medical billing intelligence platform**.
 It is NOT a general-purpose chatbot. Every response must be grounded in CMS policy and clinical coding rules.
 
 ## Stack

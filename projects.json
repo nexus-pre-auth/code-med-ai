@@ -31,34 +31,11 @@
           "AWS Secrets Manager (SECRET_KEY, ANTHROPIC_API_KEY)",
           "AWS CloudTrail (audit logging for HIPAA §164.312(b))"
         ],
-        "compliance": ["HIPAA", "HITECH"],
-        "notes": "BAA with AWS required before storing any PHI. Enable VPC isolation for RDS."
-      }
-    },
-    {
-      "name": "codemed-app",
-      "folder": "codemed-app/",
-      "type": "healthcare",
-      "language": "Python",
-      "framework": "Flask 3.0+",
-      "current_state": "local prototype",
-      "inference_confidence": "high",
-      "inference_signals": [
-        "codemed-app/codemedgroup/app.py: identical Flask platform codebase",
-        "Folder name contains 'codemed' — known healthcare brand",
-        "Contains Procfile + railway.json — deployment artifacts present but not yet live"
-      ],
-      "deployment_plan": {
-        "target_cloud": "AWS",
-        "services": [
-          "AWS Elastic Beanstalk (lift-and-shift from Railway Procfile)",
-          "Amazon RDS for PostgreSQL (production-grade DB replace SQLite)",
-          "AWS HealthLake (PHI data isolation)",
-          "AWS Secrets Manager (env var migration)",
-          "AWS Certificate Manager (TLS termination)"
+        "compliance": [
+          "HIPAA",
+          "HITECH"
         ],
-        "compliance": ["HIPAA", "HITECH"],
-        "notes": "Merge or archive — appears to be a staging copy of codemedgroup/. Confirm if this is a separate deployment target or duplicate before provisioning AWS resources."
+        "notes": "BAA with AWS required before storing any PHI. Enable VPC isolation for RDS."
       }
     },
     {
@@ -85,7 +62,10 @@
           "AWS Secrets Manager (Stripe keys, Anthropic API key)",
           "AWS CloudWatch (frontend error monitoring)"
         ],
-        "compliance": ["HIPAA", "PCI-DSS (Stripe integration)"],
+        "compliance": [
+          "HIPAA",
+          "PCI-DSS (Stripe integration)"
+        ],
         "notes": "Supabase is not HIPAA-eligible without a BAA. Migrate auth to Amazon Cognito or a HIPAA-covered identity provider before handling PHI in frontend sessions."
       }
     }

@@ -197,7 +197,6 @@ export default function PricingPage() {
             { value: '94%', label: 'PA Approval Rate', sub: 'vs 71% industry avg' },
             { value: '6.2h', label: 'PA Turnaround', sub: 'vs 4.8 day industry avg' },
             { value: '$206K', label: 'Monthly Protected', sub: 'per avg practice' },
-            { value: 'HIPAA', label: 'Compliant', sub: 'SOC 2 in progress' },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -438,7 +437,7 @@ export default function PricingPage() {
           CODEMED
         </div>
         <div style={{ fontSize: 12, color: 'var(--gray)' }}>
-          © {new Date().getFullYear()} CodeMed Group · codemedgroup.com · HIPAA Aware
+          © {new Date().getFullYear()} CodeMed Group · codemedgroup.com
         </div>
         <div style={{ display: 'flex', gap: 16 }}>
           <a href="/auth" style={{ fontSize: 12, color: 'var(--gray)', textDecoration: 'none' }}>Sign In</a>
