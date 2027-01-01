@@ -146,9 +146,9 @@ select option{background:var(--surface2)}
           <span class="hcc-quick-btn" onclick="quickHCC(326)">HCC 326 — CKD Stage 5</span>
           <span class="hcc-quick-btn" onclick="quickHCC(1)">HCC 1 — HIV/AIDS</span>
           <span class="hcc-quick-btn" onclick="quickHCC(125)">HCC 125 — Dementia</span>
-          <span class="hcc-quick-btn" onclick="quickHCC(280)">HCC 280 — ALS</span>
-          <span class="hcc-quick-btn" onclick="quickHCC(115)">HCC 115 — Lung Cancer</span>
-          <span class="hcc-quick-btn" onclick="quickHCC(84)">HCC 84 — Schizophrenia</span>
+          <span class="hcc-quick-btn" onclick="quickHCC(190)">HCC 190 — ALS</span>
+          <span class="hcc-quick-btn" onclick="quickHCC(20)">HCC 20 — Lung Cancer</span>
+          <span class="hcc-quick-btn" onclick="quickHCC(151)">HCC 151 — Schizophrenia</span>
         </div>
       </div>
     </div>
@@ -257,7 +257,7 @@ function renderRADV(d) {
     T: { label: 'Treat',     hint: 'Active treatment — medications, procedures, referrals' },
   };
 
-  const docReqs = reqs.required_documentation || [
+  const docReqs = reqs.documentation || [
     'Physician-signed encounter note in the payment year',
     'Active condition listed in Assessment/Plan section',
     'MEAT criteria met for the diagnosis',

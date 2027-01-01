@@ -258,11 +258,11 @@ curl -X POST https://codemedgroup.com/api/v1/query \
 <span class="comment">// Response</span>
 {
   <span class="key">"total_raf"</span>: <span class="val">1.8421</span>,
-  <span class="key">"adjusted_raf"</span>: <span class="val">1.6455</span>,       <span class="comment">// × norm_factor × 0.941</span>
+  <span class="key">"adjusted_raf"</span>: <span class="val">1.6455</span>,       <span class="comment">// ÷ normalization_factor × 0.941</span>
   <span class="key">"demographic_raf"</span>: <span class="val">0.209</span>,
   <span class="key">"hcc_raf"</span>: <span class="val">1.533</span>,
   <span class="key">"interaction_raf"</span>: <span class="val">0.156</span>,       <span class="comment">// DM+CKD5 interaction bonus</span>
-  <span class="key">"normalization_factor"</span>: <span class="val">1.067</span>,
+  <span class="key">"normalization_factor"</span>: <span class="val">1.079</span>,
   <span class="key">"suppressed_hccs"</span>: [],            <span class="comment">// hierarchy-suppressed HCCs</span>
   <span class="key">"interactions_found"</span>: [...]
 }
@@ -348,14 +348,14 @@ curl -X POST https://codemedgroup.com/api/v1/query \
           <div class="endpoint-header" onclick="toggleEndpoint(this)">
             <span class="method get">GET</span>
             <span class="endpoint-path">/v28/normalization</span>
-            <span class="endpoint-desc">2026 CMS normalization factors, PACE blend, MA coding adjustment</span>
+            <span class="endpoint-desc">CMS normalization factors by payment year, PACE blend, MA coding adjustment</span>
           </div>
           <div class="endpoint-body">
             <div class="code-block">
 {
   <span class="key">"year"</span>: <span class="val">2026</span>,
   <span class="key">"normalization_factors"</span>: {
-    <span class="key">"cms_hcc_v28_part_c"</span>: <span class="val">1.067</span>,
+    <span class="key">"cms_hcc_v28_part_c"</span>: <span class="val">1.079</span>,
     <span class="key">"cms_hcc_v22_part_c_pace"</span>: <span class="val">1.187</span>,
     <span class="key">"esrd_dialysis_v24"</span>: <span class="val">1.062</span>
   },
@@ -387,7 +387,7 @@ curl -X POST https://codemedgroup.com/api/v1/query \
           <div class="endpoint-header" onclick="toggleEndpoint(this)">
             <span class="method get">GET</span>
             <span class="endpoint-path">/policies/:source_id</span>
-            <span class="endpoint-desc">Fetch full policy by ID (e.g. L38226)</span>
+            <span class="endpoint-desc">Fetch full policy by ID (e.g. L33718)</span>
           </div>
         </div>
 
