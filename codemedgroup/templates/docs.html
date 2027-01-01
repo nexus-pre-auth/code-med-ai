@@ -114,7 +114,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
   <div class="topbar">
     <div>
       <div class="page-title">◫ Regulatory Intelligence API</div>
-      <div class="page-sub">REST API · HIPAA Compliant · claude-sonnet-4 · Metered Usage</div>
+      <div class="page-sub">REST API · HIPAA Compliant · Metered Usage</div>
     </div>
   </div>
 
@@ -171,7 +171,7 @@ curl -X POST https://codemedgroup.com/api/v1/query \
           <div class="endpoint-header" onclick="toggleEndpoint(this)">
             <span class="method post">POST</span>
             <span class="endpoint-path">/query</span>
-            <span class="endpoint-desc">RAG query against 1,300+ CMS policies</span>
+            <span class="endpoint-desc">RAG query against the reference library</span>
           </div>
           <div class="endpoint-body">
             <div class="code-block">
@@ -187,7 +187,7 @@ curl -X POST https://codemedgroup.com/api/v1/query \
   <span class="key">"sources"</span>: [{ <span class="key">"id"</span>: <span class="str">"L38394"</span>, <span class="key">"title"</span>: <span class="str">"Sleep Testing..."</span> }],
   <span class="key">"response_ms"</span>: <span class="val">842</span>,
   <span class="key">"tier"</span>: <span class="str">"starter"</span>,
-  <span class="key">"model"</span>: <span class="str">"claude-sonnet-4-20250514"</span>
+  <span class="key">"model"</span>: <span class="str">"claude-sonnet-5-6"</span>
 }
             </div>
           </div>
@@ -257,12 +257,12 @@ curl -X POST https://codemedgroup.com/api/v1/query \
 
 <span class="comment">// Response</span>
 {
-  <span class="key">"total_raf"</span>: <span class="val">1.8421</span>,
-  <span class="key">"adjusted_raf"</span>: <span class="val">1.6455</span>,       <span class="comment">// × norm_factor × 0.941</span>
-  <span class="key">"demographic_raf"</span>: <span class="val">0.209</span>,
-  <span class="key">"hcc_raf"</span>: <span class="val">1.533</span>,
-  <span class="key">"interaction_raf"</span>: <span class="val">0.156</span>,       <span class="comment">// DM+CKD5 interaction bonus</span>
-  <span class="key">"normalization_factor"</span>: <span class="val">1.067</span>,
+  <span class="key">"total_raf"</span>: <span class="val">4.169</span>,
+  <span class="key">"adjusted_raf"</span>: <span class="val">3.6358</span>,       <span class="comment">// ÷ norm_factor × 0.941</span>
+  <span class="key">"demographic_raf"</span>: <span class="val">0.395</span>,
+  <span class="key">"hcc_raf"</span>: <span class="val">3.486</span>,
+  <span class="key">"interaction_raf"</span>: <span class="val">0.288</span>,       <span class="comment">// DM+HF and HF+CKD interactions</span>
+  <span class="key">"normalization_factor"</span>: <span class="val">1.079</span>,
   <span class="key">"suppressed_hccs"</span>: [],            <span class="comment">// hierarchy-suppressed HCCs</span>
   <span class="key">"interactions_found"</span>: [...]
 }
@@ -332,7 +332,7 @@ curl -X POST https://codemedgroup.com/api/v1/query \
   <span class="key">"total_hccs"</span>: <span class="val">115</span>,
   <span class="key">"hierarchy_rules"</span>: <span class="val">43</span>,
   <span class="key">"interaction_pairs"</span>: <span class="val">18</span>,
-  <span class="key">"model_year"</span>: <span class="val">2026</span>,
+  <span class="key">"model_year"</span>: <span class="val">2027</span>,
   <span class="key">"categories"</span>: {
     <span class="str">"37"</span>: { <span class="key">"hcc"</span>: <span class="val">37</span>, <span class="key">"description"</span>: <span class="str">"Diabetes with Chronic Complications"</span>,
              <span class="key">"raf_weight_approx"</span>: <span class="val">0.302</span>, <span class="key">"severity"</span>: <span class="str">"high"</span> },
@@ -348,20 +348,19 @@ curl -X POST https://codemedgroup.com/api/v1/query \
           <div class="endpoint-header" onclick="toggleEndpoint(this)">
             <span class="method get">GET</span>
             <span class="endpoint-path">/v28/normalization</span>
-            <span class="endpoint-desc">2026 CMS normalization factors, PACE blend, MA coding adjustment</span>
+            <span class="endpoint-desc">CY2027 CMS normalization factors, PACE blend, MA coding adjustment</span>
           </div>
           <div class="endpoint-body">
             <div class="code-block">
 {
-  <span class="key">"year"</span>: <span class="val">2026</span>,
+  <span class="key">"year"</span>: <span class="val">2027</span>,
   <span class="key">"normalization_factors"</span>: {
-    <span class="key">"cms_hcc_v28_part_c"</span>: <span class="val">1.067</span>,
+    <span class="key">"cms_hcc_v28_part_c"</span>: <span class="val">1.079</span>,
     <span class="key">"cms_hcc_v22_part_c_pace"</span>: <span class="val">1.187</span>,
     <span class="key">"esrd_dialysis_v24"</span>: <span class="val">1.062</span>
   },
   <span class="key">"ma_coding_intensity_adjustment"</span>: <span class="val">0.059</span>,
-  <span class="key">"pace_v28_blend"</span>: <span class="val">0.10</span>, <span class="key">"pace_v22_blend"</span>: <span class="val">0.90</span>,
-  <span class="key">"effective_growth_rate_2026"</span>: <span class="val">0.0904</span>
+  <span class="key">"pace_v28_blend"</span>: <span class="val">0.50</span>, <span class="key">"pace_v22_blend"</span>: <span class="val">0.50</span>
 }
             </div>
           </div>

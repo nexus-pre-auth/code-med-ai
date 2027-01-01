@@ -98,8 +98,8 @@ def call_claude(user_prompt: str, history: list = None) -> str:
                 messages.append(msg)
     messages.append({"role":"user","content":user_prompt})
     payload = json.dumps({
-        "model":"claude-sonnet-4-20250514",
-        "max_tokens":1500,
+        "model":"claude-sonnet-5-6",
+        "max_tokens":8000,
         "system":RAG_SYSTEM,
         "messages":messages
     }).encode()
@@ -108,8 +108,8 @@ def call_claude(user_prompt: str, history: list = None) -> str:
         headers={"Content-Type":"application/json","x-api-key":ANTHROPIC_API_KEY,"anthropic-version":"2023-06-01"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read())["content"][0]["text"]
+        with urllib.request.urlopen(req, timeout=55) as r:
+            return "".join(b.get("text", "") for b in json.loads(r.read())["content"] if b["type"] == "text")
     except urllib.error.HTTPError as e:
         err = e.read().decode()
         logger.error(f"Claude HTTP {e.code}: {err[:300]}")
@@ -175,7 +175,7 @@ def api_status():
     return jsonify({"status":"operational","version":"1.0.0",
         "corpus":{"total":d["c"],"lcd":d["lcd"],"ncd":d["ncd"]},
         "v28":{"total":v["c"],"valid":v["valid"],"rejected":v["rejected"]},
-        "model":"claude-sonnet-4-20250514","hipaa_compliant":True,
+        "model":"claude-sonnet-5-6","hipaa_compliant":True,
         "timestamp":datetime.utcnow().isoformat()+"Z"})
 
 @app.route("/api/v1/query", methods=["POST"])
@@ -190,7 +190,7 @@ def api_query():
     ans  = call_claude(f"Corpus context:\n{ctx}\n\nQuestion: {q}", data.get("history",[]))
     return jsonify({"answer":ans,
         "sources":[{"id":d["source_id"],"title":d["title"],"type":d["document_type"]} for d in docs[:3]],
-        "response_ms":int((time.time()-t0)*1000),"tier":g.api_tier,"model":"claude-sonnet-4-20250514"})
+        "response_ms":int((time.time()-t0)*1000),"tier":g.api_tier,"model":"claude-sonnet-5-6"})
 
 @app.route("/api/v1/v28/lookup")
 @require_api_key

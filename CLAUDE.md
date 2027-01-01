@@ -7,7 +7,7 @@ It is NOT a general-purpose chatbot. Every response must be grounded in CMS poli
 ## Stack
 - **Backend**: Flask 3.0+ (app.py — 1,600+ lines), Python 3.11+
 - **Database**: SQLite with FTS5 full-text search (WAL mode), nexusauth.db
-- **AI**: Anthropic Claude (claude-sonnet-4-20250514) via SDK + urllib fallback
+- **AI**: Anthropic Claude (claude-sonnet-5-6, set by CLAUDE_MODEL) via SDK + urllib fallback
 - **Frontend**: Jinja2 templates + vanilla JS (portal.js) + portal.css
 - **Deployment**: Railway via Nixpacks builder
 
@@ -15,8 +15,9 @@ It is NOT a general-purpose chatbot. Every response must be grounded in CMS poli
 ```
 app.py                        # Flask entry point — ALL routes, RAG engine, V28 lookup
 data/build_seed_db.py         # Schema creation + seed data (run once to init DB)
-data/v28_hcc_categories.py    # 115 HCCs, hierarchy rules, interaction pairs, RAF simulation
-data/v28_hcc_expanded.py      # ~400 ICD-10 → HCC mappings (expanded coverage)
+data/v28_hcc_categories.py    # Loads data/cms/, hierarchy, interactions, RAF estimate
+data/cms/                     # Generated CMS-derived V28 data — never hand-edit
+scripts/refresh_cms_data.py   # Regenerates data/cms/
 data/ingest.py                # Data pipeline: JSON/CSV/HIPAA/FTS rebuild
 data/cms_zip_ingest.py        # Official CMS ICD-10 ZIP parser and importer
 data/hcc_mapper.py            # ComboCodeEnforcer — fragmented coding detection
@@ -31,17 +32,16 @@ static/js/portal.js           # Frontend for all portal tools
 2. **HCC hierarchy must be enforced** — If a parent HCC is present, child HCCs must be suppressed. Use `enforce_hierarchy()` from `v28_hcc_categories.py` for every batch/simulate operation.
 3. **Every LCD/NCD citation must carry a valid policy_id** — Format: `LCD L#####` or `NCD ###.##`. Never fabricate a policy ID.
 4. **Audio-only telehealth is excluded from V28 qualifying encounters** — CPT 99441/99442/99443 do not count. This is CMS rule, not an opinion.
-5. **RAPS is deprecated for non-PACE plans** — Non-PACE MA plans must use EDR only since 1/1/2024. PACE still accepts RAPS for V22 (90%) portion.
+5. **RAPS is deprecated for non-PACE plans** — Non-PACE MA plans must use EDR only since 1/1/2024. PACE still accepts RAPS for V22 portion.
 6. **Upgrade suggestions for REJECTED codes must sort by payment_tier** — Order: critical > high > medium > standard.
 
-## CMS V28 Model — 2026 Facts
+## CMS V28 Model — Payment Year 2027 Facts
 - Non-PACE MA: 100% V28, EDR+FFS only
-- PACE: 10% V28 + 90% V22
+- PACE: 50% V28 + 50% V22
 - 115 payment HCCs (up from 86 in V24)
-- 7,770 ICD-10 codes mapped (down from 9,797 in V24)
-- Normalization factor: V28 Part C = 1.067
+- 8,019 ICD-10 codes mapped in the PY2027 mapping; 280 map to two HCCs (use v28_hcc_all)
+- Normalization factor: V28 = 1.079. DIVIDE the raw score by it
 - MA Coding Intensity Adjustment: −5.90% statutory reduction
-- Net effect on avg plan: −3.01% risk score, but +5.06% net MA payment
 
 ## V28 Lookup — Statuses
 - `VALID`: v28_pays == 1 — maps to a paying HCC in V28
@@ -55,10 +55,10 @@ documents           — 17+ CMS LCDs/NCDs (coverage policies, indications, codin
 documents_fts       — FTS5 virtual table for corpus search
 hipaa_corpus        — HIPAA reference documents
 hipaa_fts           — FTS5 for HIPAA docs
-v28_hcc_codes       — ~400+ ICD-10 → V28 HCC mappings
+v28_hcc_codes       — All billable ICD-10-CM codes with V28/V24 HCCs
 v28_hcc_categories  — 115 HCCs with RAF weights, hierarchy metadata
 v28_eligible_cpt    — Encounter-eligible CPT/HCPCS codes
-cms_model_config    — 2026 normalization factors & MA coding adjustment (53 keys)
+cms_model_config    — 2026 and 2027 normalization factors, MA coding adjustment
 api_keys            — API customers (hashed keys, tier, usage)
 audit_log           — API calls, contact forms, user sessions
 users               — Portal user accounts (email, name, bcrypt hash)
@@ -67,9 +67,9 @@ clinical_scenarios  — 8-module clinical intelligence for RAG (see data/clinica
 
 ## Auth Architecture
 - **API**: SHA-256 hashed keys, tiered rate limits (demo: 10rpm/100mo → enterprise: 200rpm/999999mo)
-- **Portal**: Session-based login, gated by `REQUIRE_AUTH` env var (default: false)
+- **Portal**: Session-based login, on by default; `REQUIRE_AUTH=false` turns it off for local development
 - **`@require_api_key`** decorator: validates key, checks rate limit, logs to audit_log
-- **`@login_required`** decorator: redirects to /login if REQUIRE_AUTH=true and no session
+- **`@login_required`** decorator: redirects pages to /login and returns 401 for /portal/ calls when signed out
 
 ## ComboCodeEnforcer (data/hcc_mapper.py)
 Detects fragmented coding patterns and returns `combo_warning` on V28 results.
@@ -91,10 +91,11 @@ Modules: DM/complications, fragmented coding, specificity, RADV, encounters, int
 
 ## Environment Variables
 ```bash
-SECRET_KEY          # Flask session secret (auto-generated if missing)
+SECRET_KEY          # Flask session secret — set it, or every restart signs users out
+CLAUDE_MODEL        # Default: claude-sonnet-5-6
 ANTHROPIC_API_KEY   # Required for AI features
 DB_PATH             # Default: data/nexusauth.db
-REQUIRE_AUTH        # "true" to enforce portal login
+REQUIRE_AUTH        # Login is required unless "false"
 PORT                # Default: 5000
 ```
 

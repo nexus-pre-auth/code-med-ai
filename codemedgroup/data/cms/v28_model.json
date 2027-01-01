@@ -1,0 +1,4559 @@
+{
+ "coefficients": {
+  "CHR_LUNG_CARD_RESP_FAIL_V28": 0.254,
+  "D1": 0.0,
+  "D10P": 0.728,
+  "D2": 0.0,
+  "D3": 0.0,
+  "D4": 0.0,
+  "D5": 0.05,
+  "D6": 0.102,
+  "D7": 0.188,
+  "D8": 0.316,
+  "D9": 0.444,
+  "DIABETES_HF_V28": 0.112,
+  "F65_69": 0.33,
+  "F70_74": 0.395,
+  "F75_79": 0.465,
+  "F80_84": 0.524,
+  "F85_89": 0.624,
+  "F90_94": 0.737,
+  "F95_GT": 0.742,
+  "HCC1": 0.301,
+  "HCC107": 0.457,
+  "HCC108": 0.146,
+  "HCC109": 1.144,
+  "HCC111": 4.639,
+  "HCC112": 0.45,
+  "HCC114": 2.262,
+  "HCC115": 0.565,
+  "HCC125": 0.341,
+  "HCC126": 0.341,
+  "HCC127": 0.341,
+  "HCC135": 0.424,
+  "HCC136": 0.424,
+  "HCC137": 0.424,
+  "HCC138": 0.423,
+  "HCC139": 0.242,
+  "HCC151": 0.511,
+  "HCC152": 0.484,
+  "HCC153": 0.396,
+  "HCC154": 0.351,
+  "HCC155": 0.299,
+  "HCC17": 4.209,
+  "HCC18": 2.341,
+  "HCC180": 1.125,
+  "HCC181": 0.942,
+  "HCC182": 0.478,
+  "HCC19": 1.798,
+  "HCC190": 1.175,
+  "HCC191": 0.855,
+  "HCC192": 0.314,
+  "HCC193": 1.692,
+  "HCC195": 2.909,
+  "HCC196": 0.516,
+  "HCC197": 0.426,
+  "HCC198": 0.647,
+  "HCC199": 0.615,
+  "HCC2": 0.5,
+  "HCC20": 1.136,
+  "HCC200": 0.279,
+  "HCC201": 0.245,
+  "HCC202": 0.543,
+  "HCC21": 0.671,
+  "HCC211": 0.879,
+  "HCC212": 0.37,
+  "HCC213": 0.37,
+  "HCC22": 0.363,
+  "HCC221": 1.053,
+  "HCC222": 2.505,
+  "HCC223": 2.505,
+  "HCC224": 0.36,
+  "HCC225": 0.36,
+  "HCC226": 0.36,
+  "HCC227": 0.189,
+  "HCC228": 0.252,
+  "HCC229": 0.24,
+  "HCC23": 0.186,
+  "HCC238": 0.299,
+  "HCC248": 0.239,
+  "HCC249": 0.239,
+  "HCC253": 0.387,
+  "HCC254": 0.321,
+  "HCC263": 1.118,
+  "HCC264": 0.455,
+  "HCC267": 0.294,
+  "HCC276": 2.531,
+  "HCC277": 0.998,
+  "HCC278": 0.818,
+  "HCC279": 0.818,
+  "HCC280": 0.319,
+  "HCC282": 0.44,
+  "HCC283": 0.204,
+  "HCC298": 0.336,
+  "HCC300": 0.596,
+  "HCC326": 0.815,
+  "HCC327": 0.514,
+  "HCC328": 0.127,
+  "HCC329": 0.127,
+  "HCC35": 0.949,
+  "HCC36": 0.166,
+  "HCC37": 0.166,
+  "HCC379": 1.965,
+  "HCC38": 0.166,
+  "HCC380": 1.078,
+  "HCC381": 1.075,
+  "HCC382": 0.838,
+  "HCC383": 0.646,
+  "HCC385": 1.291,
+  "HCC387": 0.406,
+  "HCC397": 0.199,
+  "HCC398": 0.199,
+  "HCC399": 0.199,
+  "HCC401": 0.522,
+  "HCC402": 0.467,
+  "HCC405": 0.598,
+  "HCC409": 0.598,
+  "HCC454": 1.068,
+  "HCC463": 0.673,
+  "HCC48": 0.186,
+  "HCC49": 9.256,
+  "HCC50": 0.648,
+  "HCC51": 0.51,
+  "HCC6": 0.381,
+  "HCC62": 0.376,
+  "HCC63": 0.962,
+  "HCC64": 0.447,
+  "HCC65": 0.185,
+  "HCC68": 0.388,
+  "HCC77": 1.172,
+  "HCC78": 0.326,
+  "HCC79": 0.357,
+  "HCC80": 0.55,
+  "HCC81": 0.244,
+  "HCC92": 0.479,
+  "HCC93": 0.617,
+  "HCC94": 0.268,
+  "HF_CHR_LUNG_V28": 0.078,
+  "HF_HCC238_V28": 0.077,
+  "HF_KIDNEY_V28": 0.176,
+  "M65_69": 0.332,
+  "M70_74": 0.396,
+  "M75_79": 0.502,
+  "M80_84": 0.571,
+  "M85_89": 0.664,
+  "M90_94": 0.8,
+  "M95_GT": 0.896,
+  "OriginallyDisabled_Female": 0.228,
+  "OriginallyDisabled_Male": 0.135
+ },
+ "edits": [
+  {
+   "action": "override",
+   "age_max": "",
+   "age_min": "",
+   "hcc": "112",
+   "icd10": "D66",
+   "sex": "2",
+   "type": "sex"
+  },
+  {
+   "action": "override",
+   "age_max": "",
+   "age_min": "",
+   "hcc": "112",
+   "icd10": "D67",
+   "sex": "2",
+   "type": "sex"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J41.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J41.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J41.8",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J42",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J43.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J43.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J43.2",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J43.8",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J43.9",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J44.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J44.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J44.9",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J98.2",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J98.3",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J44.81",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "17",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J44.89",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.011",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.012",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.019",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.021",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.022",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.029",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.111",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.112",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.119",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.121",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.122",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.129",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.211",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.212",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.219",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.221",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.222",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.229",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.311",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.312",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.319",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.321",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.322",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.329",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.411",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.412",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.419",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.421",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.422",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.429",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.511",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.512",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.519",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.521",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.522",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.529",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.611",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.612",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.619",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.621",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.622",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.629",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.811",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.812",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.819",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.821",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.822",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.829",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.911",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.912",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.919",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.921",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.922",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.929",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.A0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.A1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "override",
+   "age_max": "49",
+   "age_min": "",
+   "hcc": "22",
+   "icd10": "C50.A2",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.11",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.12",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.13",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.14",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.15",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.16",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.17",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.18",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.19",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.1A",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.2",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.3",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.40",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.41",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.42",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.49",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.5",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.6",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.8",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.81",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.89",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P04.9",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P27.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P27.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P27.8",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P27.9",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P93.0",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P93.8",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P96.1",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "2",
+   "hcc": "",
+   "icd10": "P96.2",
+   "sex": "",
+   "type": "age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "8",
+   "age_min": "65",
+   "hcc": "",
+   "icd10": "C58",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "C91.50",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "C91.51",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "C91.52",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "18",
+   "hcc": "",
+   "icd10": "C93.30",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "18",
+   "hcc": "",
+   "icd10": "C93.31",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "18",
+   "hcc": "",
+   "icd10": "C93.32",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "1",
+   "hcc": "",
+   "icd10": "E84.11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.50",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.511",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.518",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.52",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.53",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.54",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.A4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.B4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F01.C4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.90",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.911",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.918",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.92",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.93",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.94",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.A4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.B4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C18",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "F03.C4",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "8",
+   "age_min": "65",
+   "hcc": "",
+   "icd10": "F53.1",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "G11.2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "G12.21",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "G30.1",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "G93.44",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "",
+   "age_min": "18",
+   "hcc": "",
+   "icd10": "G93.7",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3210",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3211",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3212",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3213",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3220",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3221",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3222",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3223",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3230",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3231",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3232",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3233",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3290",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3291",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3292",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "H35.3293",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.0",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.1",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.2",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.3",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.6",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.7",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I23.8",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.110",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.700",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.710",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.720",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.730",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.760",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I25.790",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.221",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.222",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.223",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.228",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.229",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.231",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.232",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.233",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.234",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.235",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.238",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.239",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.241",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.242",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.243",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.244",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.245",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.248",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.249",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.25",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.261",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.262",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.263",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.268",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.269",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.321",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.322",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.323",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.328",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.329",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.331",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.332",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.333",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.334",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.335",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.338",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.339",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.341",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.342",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.343",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.344",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.345",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.348",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.349",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.35",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.361",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.362",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.363",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.368",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.369",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.421",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.422",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.423",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.428",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.429",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.431",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.432",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.433",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.434",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.435",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.438",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.439",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.441",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.442",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.443",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.444",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.445",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.448",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.449",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.45",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.461",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.462",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.463",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.468",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.469",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.521",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.522",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.523",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.528",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.529",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.531",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.532",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.533",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.534",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.535",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.538",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.539",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.541",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.542",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.543",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.544",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.545",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.548",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.549",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.55",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.561",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.562",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.563",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.568",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.569",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.621",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.622",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.623",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.628",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.629",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.631",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.632",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.633",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.634",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.635",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.638",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.639",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.641",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.642",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.643",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.644",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.645",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.648",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.649",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.65",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.661",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.662",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.663",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.668",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.669",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.721",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.722",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.723",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.728",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.729",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.731",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.732",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.733",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.734",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.735",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.738",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.739",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.741",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.742",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.743",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.744",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.745",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.748",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.749",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.75",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.761",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.762",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.763",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.768",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I70.769",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.001",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.002",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.003",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.004",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.005",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.008",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.009",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.011",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.012",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.013",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.014",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.015",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.018",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.019",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.021",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.022",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.023",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.024",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.025",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.028",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.029",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.201",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.202",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.203",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.204",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.205",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.208",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.209",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.211",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.212",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.213",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.214",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.215",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.218",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.219",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.221",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.222",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.223",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.224",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.225",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.228",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "I83.229",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J60",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J61",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "J84.82",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.10",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.11",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.30",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.31",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.40",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "K70.41",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "M06.1",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "M80.051A",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "M80.052A",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "M80.059A",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "M80.08XA",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "Z68.41",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "Z68.42",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "Z68.43",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "Z68.44",
+   "sex": "",
+   "type": "mce_age"
+  },
+  {
+   "action": "invalid",
+   "age_max": "14",
+   "age_min": "",
+   "hcc": "",
+   "icd10": "Z68.45",
+   "sex": "",
+   "type": "mce_age"
+  }
+ ],
+ "hierarchies": [
+  [
+   17,
+   18
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   17,
+   20
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   17,
+   22
+  ],
+  [
+   17,
+   23
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   18,
+   20
+  ],
+  [
+   18,
+   21
+  ],
+  [
+   18,
+   22
+  ],
+  [
+   18,
+   23
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   19,
+   21
+  ],
+  [
+   19,
+   22
+  ],
+  [
+   19,
+   23
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   20,
+   22
+  ],
+  [
+   20,
+   23
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   21,
+   23
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   35,
+   36
+  ],
+  [
+   35,
+   37
+  ],
+  [
+   35,
+   38
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   36,
+   38
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   62,
+   63
+  ],
+  [
+   62,
+   64
+  ],
+  [
+   62,
+   65
+  ],
+  [
+   62,
+   68
+  ],
+  [
+   63,
+   64
+  ],
+  [
+   63,
+   65
+  ],
+  [
+   63,
+   68
+  ],
+  [
+   63,
+   202
+  ],
+  [
+   64,
+   65
+  ],
+  [
+   64,
+   68
+  ],
+  [
+   77,
+   78
+  ],
+  [
+   77,
+   80
+  ],
+  [
+   77,
+   81
+  ],
+  [
+   80,
+   81
+  ],
+  [
+   93,
+   94
+  ],
+  [
+   107,
+   108
+  ],
+  [
+   111,
+   112
+  ],
+  [
+   114,
+   115
+  ],
+  [
+   125,
+   126
+  ],
+  [
+   125,
+   127
+  ],
+  [
+   126,
+   127
+  ],
+  [
+   135,
+   136
+  ],
+  [
+   135,
+   137
+  ],
+  [
+   135,
+   138
+  ],
+  [
+   135,
+   139
+  ],
+  [
+   136,
+   137
+  ],
+  [
+   136,
+   138
+  ],
+  [
+   136,
+   139
+  ],
+  [
+   137,
+   138
+  ],
+  [
+   137,
+   139
+  ],
+  [
+   138,
+   139
+  ],
+  [
+   151,
+   152
+  ],
+  [
+   151,
+   153
+  ],
+  [
+   151,
+   154
+  ],
+  [
+   151,
+   155
+  ],
+  [
+   152,
+   153
+  ],
+  [
+   152,
+   154
+  ],
+  [
+   152,
+   155
+  ],
+  [
+   153,
+   154
+  ],
+  [
+   153,
+   155
+  ],
+  [
+   154,
+   155
+  ],
+  [
+   180,
+   181
+  ],
+  [
+   180,
+   182
+  ],
+  [
+   180,
+   253
+  ],
+  [
+   180,
+   254
+  ],
+  [
+   181,
+   182
+  ],
+  [
+   181,
+   254
+  ],
+  [
+   191,
+   180
+  ],
+  [
+   191,
+   181
+  ],
+  [
+   191,
+   182
+  ],
+  [
+   191,
+   192
+  ],
+  [
+   191,
+   253
+  ],
+  [
+   191,
+   254
+  ],
+  [
+   192,
+   180
+  ],
+  [
+   192,
+   181
+  ],
+  [
+   192,
+   182
+  ],
+  [
+   192,
+   253
+  ],
+  [
+   192,
+   254
+  ],
+  [
+   195,
+   196
+  ],
+  [
+   211,
+   212
+  ],
+  [
+   211,
+   213
+  ],
+  [
+   212,
+   213
+  ],
+  [
+   221,
+   222
+  ],
+  [
+   221,
+   223
+  ],
+  [
+   221,
+   224
+  ],
+  [
+   221,
+   225
+  ],
+  [
+   221,
+   226
+  ],
+  [
+   221,
+   227
+  ],
+  [
+   222,
+   223
+  ],
+  [
+   222,
+   224
+  ],
+  [
+   222,
+   225
+  ],
+  [
+   222,
+   226
+  ],
+  [
+   222,
+   227
+  ],
+  [
+   223,
+   224
+  ],
+  [
+   223,
+   225
+  ],
+  [
+   223,
+   226
+  ],
+  [
+   223,
+   227
+  ],
+  [
+   224,
+   225
+  ],
+  [
+   224,
+   226
+  ],
+  [
+   224,
+   227
+  ],
+  [
+   225,
+   226
+  ],
+  [
+   225,
+   227
+  ],
+  [
+   226,
+   227
+  ],
+  [
+   228,
+   229
+  ],
+  [
+   248,
+   249
+  ],
+  [
+   253,
+   254
+  ],
+  [
+   263,
+   264
+  ],
+  [
+   263,
+   383
+  ],
+  [
+   263,
+   409
+  ],
+  [
+   276,
+   277
+  ],
+  [
+   276,
+   278
+  ],
+  [
+   276,
+   279
+  ],
+  [
+   276,
+   280
+  ],
+  [
+   277,
+   278
+  ],
+  [
+   277,
+   279
+  ],
+  [
+   277,
+   280
+  ],
+  [
+   278,
+   279
+  ],
+  [
+   278,
+   280
+  ],
+  [
+   279,
+   280
+  ],
+  [
+   282,
+   283
+  ],
+  [
+   326,
+   327
+  ],
+  [
+   326,
+   328
+  ],
+  [
+   326,
+   329
+  ],
+  [
+   327,
+   328
+  ],
+  [
+   327,
+   329
+  ],
+  [
+   328,
+   329
+  ],
+  [
+   379,
+   380
+  ],
+  [
+   379,
+   381
+  ],
+  [
+   379,
+   382
+  ],
+  [
+   379,
+   383
+  ],
+  [
+   380,
+   381
+  ],
+  [
+   380,
+   382
+  ],
+  [
+   380,
+   383
+  ],
+  [
+   381,
+   382
+  ],
+  [
+   381,
+   383
+  ],
+  [
+   382,
+   383
+  ],
+  [
+   397,
+   202
+  ],
+  [
+   397,
+   398
+  ],
+  [
+   397,
+   399
+  ],
+  [
+   398,
+   202
+  ],
+  [
+   398,
+   399
+  ],
+  [
+   405,
+   409
+  ]
+ ],
+ "labels": {
+  "1": "HIV/AIDS",
+  "2": "Septicemia, Sepsis, Systemic Inflammatory Response Syndrome/Shock",
+  "6": "Opportunistic Infections",
+  "17": "Cancer Metastatic to Lung, Liver, Brain, and Other Organs; Acute Myeloid Leukemia Except Promyelocytic",
+  "18": "Cancer Metastatic to Bone, Other and Unspecified Metastatic Cancer; Acute Leukemia Except Myeloid",
+  "19": "Myelodysplastic Syndromes, Multiple Myeloma, and Other Cancers",
+  "20": "Lung and Other Severe Cancers",
+  "21": "Lymphoma and Other Cancers",
+  "22": "Bladder, Colorectal, and Other Cancers",
+  "23": "Prostate, Breast, and Other Cancers and Tumors",
+  "35": "Pancreas Transplant Status",
+  "36": "Diabetes with Severe Acute Complications",
+  "37": "Diabetes with Chronic Complications",
+  "38": "Diabetes with Glycemic, Unspecified, or No Complications",
+  "48": "Morbid Obesity",
+  "49": "Specified Lysosomal Storage Disorders",
+  "50": "Amyloidosis, Porphyria, and Other Specified Metabolic Disorders",
+  "51": "Addisons and Cushings Diseases, Acromegaly, and Other Specified Endocrine Disorders",
+  "62": "Liver Transplant Status/Complications",
+  "63": "Chronic Liver Failure/End-Stage Liver Disorders",
+  "64": "Cirrhosis of Liver",
+  "65": "Chronic Hepatitis",
+  "68": "Cholangitis and Obstruction of Bile Duct Without Gallstones",
+  "77": "Intestine Transplant Status/Complications",
+  "78": "Intestinal Obstruction/Perforation",
+  "79": "Chronic Pancreatitis",
+  "80": "Crohns Disease (Regional Enteritis)",
+  "81": "Ulcerative Colitis",
+  "92": "Bone/Joint/Muscle/Severe Soft Tissue Infections/Necrosis",
+  "93": "Rheumatoid Arthritis and Other Specified Inflammatory Rheumatic Disorders",
+  "94": "Systemic Lupus Erythematosus and Other Specified Systemic Connective Tissue Disorders",
+  "107": "Sickle Cell Anemia (Hb-SS) and Thalassemia Beta Zero",
+  "108": "Sickle Cell Disorders, Except Sickle Cell Anemia (Hb-SS) and Thalassemia Beta Zero; Beta Thalassemia Major",
+  "109": "Acquired Hemolytic, Aplastic, and Sideroblastic Anemias",
+  "111": "Hemophilia, Male",
+  "112": "Immune Thrombocytopenia and Specified Coagulation Defects and Hemorrhagic Conditions",
+  "114": "Common Variable and Combined Immunodeficiencies",
+  "115": "Specified Immunodeficiencies and White Blood Cell Disorders",
+  "125": "Dementia, Severe",
+  "126": "Dementia, Moderate",
+  "127": "Dementia, Mild or Unspecified",
+  "135": "Drug Use with Psychotic Complications",
+  "136": "Alcohol Use with Psychotic Complications",
+  "137": "Drug Use Disorder, Moderate/Severe, or Drug Use with Non-Psychotic Complications",
+  "138": "Drug Use Disorder, Mild, Uncomplicated, Except Cannabis",
+  "139": "Alcohol Use Disorder, Moderate/Severe, or Alcohol Use with Specified Non-Psychotic Complications",
+  "151": "Schizophrenia",
+  "152": "Psychosis, Except Schizophrenia",
+  "153": "Personality Disorders; Anorexia/Bulimia Nervosa",
+  "154": "Bipolar Disorders without Psychosis",
+  "155": "Major Depression, Moderate or Severe, without Psychosis",
+  "180": "Quadriplegia",
+  "181": "Paraplegia",
+  "182": "Spinal Cord Disorders/Injuries",
+  "190": "Amyotrophic Lateral Sclerosis and Other Motor Neuron Disease, Spinal Muscular Atrophy",
+  "191": "Quadriplegic Cerebral Palsy",
+  "192": "Cerebral Palsy, Except Quadriplegic",
+  "193": "Chronic Inflammatory Demyelinating Polyneuritis and Multifocal Motor Neuropathy",
+  "195": "Myasthenia Gravis with (Acute) Exacerbation",
+  "196": "Myasthenia Gravis without (Acute) Exacerbation and Other Myoneural Disorders",
+  "197": "Muscular Dystrophy",
+  "198": "Multiple Sclerosis",
+  "199": "Parkinson and Other Degenerative Disease of Basal Ganglia",
+  "200": "Friedreich and Other Hereditary Ataxias; Huntington Disease",
+  "201": "Seizure Disorders and Convulsions",
+  "202": "Coma, Brain Compression/Anoxic Damage",
+  "211": "Respirator Dependence/Tracheostomy Status/Complications",
+  "212": "Respiratory Arrest",
+  "213": "Cardio-Respiratory Failure and Shock",
+  "221": "Heart Transplant Status/Complications",
+  "222": "End-Stage Heart Failure",
+  "223": "Heart Failure with Heart Assist Device/Artificial Heart",
+  "224": "Acute on Chronic Heart Failure",
+  "225": "Acute Heart Failure (Excludes Acute on Chronic)",
+  "226": "Heart Failure, Except End-Stage and Acute",
+  "227": "Cardiomyopathy/Myocarditis",
+  "228": "Acute Myocardial Infarction",
+  "229": "Unstable Angina and Other Acute Ischemic Heart Disease",
+  "238": "Specified Heart Arrhythmias",
+  "248": "Intracranial Hemorrhage",
+  "249": "Ischemic or Unspecified Stroke",
+  "253": "Hemiplegia/Hemiparesis",
+  "254": "Monoplegia, Other Paralytic Syndromes",
+  "263": "Atherosclerosis of Arteries of the Extremities with Ulceration or Gangrene",
+  "264": "Vascular Disease with Complications",
+  "267": "Deep Vein Thrombosis and Pulmonary Embolism",
+  "276": "Lung Transplant Status/Complications",
+  "277": "Cystic Fibrosis",
+  "278": "Idiopathic Pulmonary Fibrosis and Lung Involvement in Systemic Sclerosis",
+  "279": "Severe Persistent Asthma",
+  "280": "Chronic Obstructive Pulmonary Disease, Interstitial Lung Disorders, and Other Chronic Lung Disorders",
+  "282": "Aspiration and Specified Bacterial Pneumonias",
+  "283": "Empyema, Lung Abscess",
+  "298": "Severe Diabetic Eye Disease, Retinal Vein Occlusion, and Vitreous Hemorrhage",
+  "300": "Exudative Macular Degeneration",
+  "326": "Chronic Kidney Disease, Stage 5",
+  "327": "Chronic Kidney Disease, Severe (Stage 4)",
+  "328": "Chronic Kidney Disease, Moderate (Stage 3B)",
+  "329": "Chronic Kidney Disease, Moderate (Stage 3, Except 3B)",
+  "379": "Pressure Ulcer of Skin with Necrosis Through to Muscle, Tendon, or Bone",
+  "380": "Chronic Ulcer of Skin, Except Pressure, Through to Bone or Muscle",
+  "381": "Pressure Ulcer of Skin with Full Thickness Skin Loss",
+  "382": "Pressure Ulcer of Skin with Partial Thickness Skin Loss",
+  "383": "Chronic Ulcer of Skin, Except Pressure, Not Specified as Through to Bone or Muscle",
+  "385": "Severe Skin Burn",
+  "387": "Pemphigus, Pemphigoid, and Other Specified Autoimmune Skin Disorders",
+  "397": "Major Head Injury with Loss of Consciousness > 1 Hour",
+  "398": "Major Head Injury with Loss of Consciousness < 1 Hour or Unspecified",
+  "399": "Major Head Injury without Loss of Consciousness",
+  "401": "Vertebral Fractures without Spinal Cord Injury",
+  "402": "Hip Fracture/Dislocation",
+  "405": "Traumatic Amputations and Complications",
+  "409": "Amputation Status, Lower Limb/Amputation Complications",
+  "454": "Stem Cell, Including Bone Marrow, Transplant Status/Complications",
+  "463": "Artificial Openings for Feeding or Elimination"
+ },
+ "mapping_year": 2027,
+ "segment": "CNA (community, non-dual, aged)"
+}

@@ -135,7 +135,7 @@ select option{background:var(--surface2)}
     <a href="/docs" class="nav-item"><span class="nav-icon">◫</span>API Docs &amp; Keys<span class="nav-badge">API</span></a>
   </div>
   <div class="sidebar-footer">
-    <span class="status-dot"></span><span class="status-text">V28 2026 phase-in complete</span>
+    <span class="status-dot"></span><span class="status-text">V28 payment year 2027</span>
   </div>
 </nav>
 
@@ -152,7 +152,7 @@ select option{background:var(--surface2)}
     <div class="card">
       <div class="card-header">
         <div class="card-title">Member Profile Input</div>
-        <span style="font-size:12px;color:var(--muted);font-family:var(--mono)">ICD-10 codes · CY2026 V28</span>
+        <span style="font-size:12px;color:var(--muted);font-family:var(--mono)">ICD-10 codes · PY2027 V28</span>
       </div>
       <div class="card-body">
         <div class="three-col" style="margin-bottom:16px">
@@ -171,7 +171,7 @@ select option{background:var(--surface2)}
             <div class="form-label">Plan Type</div>
             <select id="m-plan">
               <option value="non_pace">Non-PACE MA (100% V28)</option>
-              <option value="pace">PACE (10% V28 + 90% V22)</option>
+              <option value="pace">PACE (V28 half only)</option>
             </select>
           </div>
         </div>
@@ -265,7 +265,7 @@ function renderProfile(d, age, sex, plan, inputCodes) {
   const demoRaf   = (raf.demographic_raf || 0).toFixed(4);
   const hccRaf    = (raf.hcc_raf || 0).toFixed(4);
   const intRaf    = (raf.interaction_raf || 0).toFixed(4);
-  const normF     = raf.normalization_factor || 1.067;
+  const normF     = raf.normalization_factor || 1.079;
   const planLabel = plan === 'pace' ? 'PACE' : 'Non-PACE MA';
 
   const suppressed = new Set((raf.suppressed_hccs || []).map(s => s.hcc || s));
@@ -354,13 +354,14 @@ function renderProfile(d, age, sex, plan, inputCodes) {
           <div class="raf-display">
             <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:4px">ADJUSTED RAF (post-norm + coding adj)</div>
             <div class="raf-adj">${adjRaf}</div>
-            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">× ${normF} norm · × 0.941 coding adj (5.90%)</div>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px">÷ ${normF} norm · × 0.941 coding adj (5.90%)</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
             ${[
               ['Demographic', demoRaf, 'var(--blue-glow)'],
               ['HCC Weights', hccRaf, 'var(--cyan)'],
               ['Interactions', '+'+intRaf, 'var(--yellow)'],
+              ['HCC Count', '+'+(raf.hcc_count_raf || 0).toFixed(4), 'var(--yellow)'],
               ['Total Raw', totalRaf, 'var(--text)'],
             ].map(([label, val, color]) => `
               <div style="display:flex;justify-content:space-between;padding:8px 12px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:6px">

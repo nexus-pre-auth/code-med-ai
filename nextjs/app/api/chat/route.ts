@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { createAdminClient } from '@/lib/supabase-server'
+import { CLAUDE_MODEL } from '@/lib/claude'
 import { buildSystemPrompt } from '@/lib/prompts'
 import { searchKnowledge } from '@/lib/embeddings'
 import { getRecentSessionSummary } from '@/lib/memory'
@@ -105,8 +106,9 @@ export async function POST(req: NextRequest) {
 
       try {
         const claudeStream = anthropic.messages.stream({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 800,
+          model: CLAUDE_MODEL,
+          max_tokens: 6000, // includes thinking
+          output_config: { effort: 'low' },
           system: systemPrompt,
           messages: apiMessages,
         })

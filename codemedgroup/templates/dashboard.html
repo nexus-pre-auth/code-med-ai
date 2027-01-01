@@ -174,7 +174,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
       <div class="stat-card">
         <div class="stat-label">V28 HCC Codes</div>
         <div class="stat-value">{{ v28_total }}</div>
-        <div class="stat-delta">2026 phase-in · 100% complete</div>
+        <div class="stat-delta">CMS PY2027 mapping</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">V28 Revenue Risk Codes</div>
@@ -195,13 +195,13 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
         <span class="module-badge badge-live">LIVE</span>
         <div class="module-icon blue">◈</div>
         <div class="module-name">CodeMed AI Chat</div>
-        <div class="module-desc">RAG-powered assistant trained on 1,300+ CMS LCD/NCD policies. Ask anything about prior auth, coverage criteria, or denial appeals.</div>
+        <div class="module-desc">RAG-powered assistant grounded in reference policies and CMS V28 mappings. Ask anything about prior auth, coverage criteria, or denial appeals.</div>
       </a>
       <a href="/v28" class="module-card">
         <span class="module-badge badge-live">LIVE</span>
         <div class="module-icon cyan">◉</div>
         <div class="module-name">V28 HCC Checker</div>
-        <div class="module-desc">Single code lookup or batch audit. Identifies rejected V28 codes and suggests revenue-preserving upgrades. 2026 phase-in complete.</div>
+        <div class="module-desc">Single code lookup or batch audit. Identifies rejected V28 codes and lists related codes to check against the record.</div>
       </a>
       <a href="/appeals" class="module-card">
         <span class="module-badge badge-live">LIVE</span>
@@ -213,7 +213,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
         <span class="module-badge badge-live">LIVE</span>
         <div class="module-icon" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:#8B5CF6">◎</div>
         <div class="module-name">RAF Simulator</div>
-        <div class="module-desc">Simulate CY2026 RAF scores from ICD-10 codes or HCC numbers. Enforces V28 hierarchy suppression, interaction bonuses, normalization, and 5.90% coding adjustment.</div>
+        <div class="module-desc">Simulate PY2027 RAF scores from ICD-10 codes or HCC numbers. Enforces V28 hierarchy suppression, interaction bonuses, normalization, and 5.90% coding adjustment.</div>
       </a>
       <a href="/radv" class="module-card">
         <span class="module-badge badge-live">LIVE</span>
@@ -253,10 +253,10 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
             <div class="terminal-line"><span class="green">✓</span> <span class="white">nexusauth.db</span> <span class="blue">LOADED</span></div>
             <div class="terminal-line"><span class="green">✓</span> <span class="white">LCD policies</span> <span class="yellow">INDEXED</span></div>
             <div class="terminal-line"><span class="green">✓</span> <span class="white">NCD policies</span> <span class="yellow">INDEXED</span></div>
-            <div class="terminal-line"><span class="green">✓</span> <span class="white">V28 HCC map</span> <span class="blue">2026 COMPLETE</span></div>
+            <div class="terminal-line"><span class="green">✓</span> <span class="white">V28 HCC map</span> <span class="blue">PY2027</span></div>
             <div class="terminal-line"><span class="green">✓</span> <span class="white">RAF Simulator</span> <span class="yellow">hierarchy + interactions</span></div>
             <div class="terminal-line"><span class="green">✓</span> <span class="white">RADV Prep</span> <span class="yellow">MEAT checklists</span></div>
-            <div class="terminal-line"><span class="green">✓</span> <span class="white">Claude API</span> <span class="blue">claude-sonnet-4</span></div>
+            <div class="terminal-line"><span class="green">✓</span> <span class="white">Claude API</span> <span class="blue">CONNECTED</span></div>
             <div class="terminal-line"><span class="green">✓</span> <span class="white">HIPAA audit log</span> <span class="blue">ACTIVE</span></div>
             <div class="terminal-line" style="margin-top:8px;color:#334155">─────────────────────────────</div>
             <div class="terminal-line"><span style="color:#475569">$</span> <span class="white">corpus ready · deploy at codemedgroup.com</span></div>

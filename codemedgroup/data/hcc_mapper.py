@@ -78,11 +78,11 @@ COMBO_RULES: list[ComboRule] = [
         description="Hypertension + CKD Stage 5 → Hypertensive CKD Stage 5/ESRD",
         trigger_prefixes=["I10"],
         trigger_exact=["N18.5"],
-        combo_code="I12.10",
+        combo_code="I12.0",
         combo_description="Hypertensive CKD with stage 5 CKD, not requiring dialysis",
         combo_hcc="329",
         combo_payment_tier="critical",
-        cms_note="Stage 5 non-dialysis has distinct combo code I12.10 per FY2023 ICD-10 update",
+        cms_note="Stage 5 CKD and ESRD both use I12.0",
         revenue_impact="HIGH",
     ),
     ComboRule(
@@ -90,11 +90,11 @@ COMBO_RULES: list[ComboRule] = [
         description="Hypertension + ESRD → Hypertensive ESRD",
         trigger_prefixes=["I10"],
         trigger_exact=["N18.6"],
-        combo_code="I12.11",
+        combo_code="I12.0",
         combo_description="Hypertensive CKD with stage 5 CKD requiring chronic dialysis",
         combo_hcc="329",
         combo_payment_tier="critical",
-        cms_note="ESRD dialysis requires I12.11; code Z99.2 as additional code for dialysis status",
+        cms_note="ESRD uses I12.0; code Z99.2 as additional code for dialysis status",
         revenue_impact="HIGH",
     ),
     # ── Hypertension + Heart Failure ──────────────────────────────────────
@@ -140,8 +140,8 @@ COMBO_RULES: list[ComboRule] = [
         description="Hypertension + CKD + Heart Failure → Hypertensive Heart and CKD",
         trigger_prefixes=["I10"],
         trigger_exact=["N18.32", "I50.9"],
-        combo_code="I13.10",
-        combo_description="Hypertensive heart and chronic kidney disease without heart failure, stage 1-4",
+        combo_code="I13.0",
+        combo_description="Hypertensive heart and chronic kidney disease with heart failure, stage 1-4",
         combo_hcc="329",
         combo_payment_tier="critical",
         cms_note="I13.x family required when all three coexist; most common RADV fragmentation finding",
@@ -164,12 +164,12 @@ COMBO_RULES: list[ComboRule] = [
         rule_id="DM2_CKD_COMBO",
         description="T2DM + CKD → T2DM with diabetic CKD combination code",
         trigger_prefixes=["E11"],
-        trigger_exact=["N18.3"],
-        combo_code="E11.65",
-        combo_description="Type 2 diabetes mellitus with hyperglycemia",
+        trigger_exact=["N18.30"],
+        combo_code="E11.22",
+        combo_description="Type 2 diabetes mellitus with diabetic chronic kidney disease",
         combo_hcc="36",
         combo_payment_tier="high",
-        cms_note="When DM causes CKD, use E11.65 + N18.x; distinguish from hypertensive CKD cause",
+        cms_note="When DM and CKD coexist, use E11.22 + N18.x; distinguish from hypertensive CKD cause",
         revenue_impact="MEDIUM",
     ),
     ComboRule(
@@ -310,9 +310,31 @@ ACUTE_ONLY_CODES: dict[str, str] = {
 # Prefixes for "History of" codes that indicate resolved conditions
 HISTORY_PREFIXES = ["Z85.", "Z86.", "Z87.", "Z80.", "Z81.", "Z82.", "Z83.", "Z84.", "Z89.", "Z90.", "Z96."]
 
+def _load_combo_hccs() -> None:
+    """Take each rule's HCC and tier from the CMS map so they cannot drift."""
+    import csv, gzip
+    from pathlib import Path
+    try:
+        from v28_hcc_categories import V28_HCC_CATEGORIES
+    except ImportError:
+        from data.v28_hcc_categories import V28_HCC_CATEGORIES
+    wanted = {r.combo_code for r in COMBO_RULES}
+    found = {}
+    with gzip.open(Path(__file__).parent / "cms" / "icd10_hcc_map.csv.gz", "rt", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["icd10_code"] in wanted:
+                found[row["icd10_code"]] = row["v28_hccs"].split(";")[0] or None
+    for r in COMBO_RULES:
+        r.combo_hcc = found[r.combo_code]  # KeyError = the rule names a code that does not exist
+        r.combo_payment_tier = (V28_HCC_CATEGORIES[int(r.combo_hcc)]["severity"] if r.combo_hcc else "standard")
+
+
+_load_combo_hccs()
+
 # High-risk HCCs for RADV (commonly audited and denied)
-HIGH_RADV_RISK_HCCS = {2, 8, 9, 10, 17, 18, 19, 21, 22, 27, 35, 36, 37, 38, 46, 47, 48,
-                        82, 83, 84, 85, 86, 87, 100, 112, 114, 134, 135, 161, 329}
+# V28 numbering: sepsis, cancer, diabetes, obesity, heart failure, AMI, stroke, vascular, COPD, CKD
+HIGH_RADV_RISK_HCCS = {2, *range(17, 24), *range(35, 39), 48, *range(221, 227), 228, 249, 263, 264,
+                       280, *range(326, 330)}
 
 
 # ---------------------------------------------------------------------------

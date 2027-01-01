@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import type Stripe from 'stripe'
 import { createAdminClient } from '@/lib/supabase-server'
 import { getStripe, getOrCreateStripeCustomer, PRICE_IDS, type TierKey } from '@/lib/stripe'
 
@@ -45,7 +46,7 @@ export async function POST(req: NextRequest) {
   // Build checkout session
   const origin = req.headers.get('origin') || 'https://codemedgroup.com'
 
-  const sessionParams: Parameters<typeof stripe.checkout.sessions.create>[0] = {
+  const sessionParams: Stripe.Checkout.SessionCreateParams = {
     customer: customerId,
     mode: 'subscription',
     payment_method_types: ['card'],
@@ -57,11 +58,13 @@ export async function POST(req: NextRequest) {
     metadata: { supabase_user_id: user.id, tier },
     success_url: `${origin}/chat?success=true`,
     cancel_url: `${origin}/pricing`,
-    allow_promotion_codes: true,
   }
 
   if (isFoundingMember) {
     sessionParams.discounts = [{ coupon: 'FOUNDING' }]
+  } else {
+    // Stripe rejects allow_promotion_codes together with discounts
+    sessionParams.allow_promotion_codes = true
   }
 
   const session = await stripe.checkout.sessions.create(sessionParams)

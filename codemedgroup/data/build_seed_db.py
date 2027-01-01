@@ -3,11 +3,11 @@ CodeMed Group — Database Builder
 Run once: python data/build_seed_db.py
 Builds nexusauth.db with schema + seeded CMS LCD/NCD data + V28 codes
 """
-import sys, sqlite3, json, hashlib, secrets
+import csv, gzip, hashlib, json, os, sqlite3, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
-DB_PATH = Path(__file__).parent / "nexusauth.db"
+DB_PATH = Path(os.environ.get("DB_PATH") or Path(__file__).parent / "nexusauth.db")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS v28_hcc_codes (
     description        TEXT,
     v28_hcc            TEXT,
     v24_hcc            TEXT,
+    v28_hcc_all        TEXT,   -- every V28 HCC, ';'-separated (some codes map to two)
+    v24_hcc_all        TEXT,
     v28_pays           INTEGER DEFAULT 0,
     v24_pays           INTEGER DEFAULT 0,
     hcc_label          TEXT,
@@ -529,7 +531,7 @@ CPT Codes:
         "confidence_score": 0.94, "effective_date": "2024-01-01",
     },
     {
-        "source_id": "NCD220.6.17", "source_type": "ncd",
+        "source_id": "NCD20.32", "source_type": "ncd",
         "title": "Transcatheter Aortic Valve Replacement (TAVR) (NCD 20.32)",
         "document_type": "ncd", "payer_code": "CMS",
         "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=355",
@@ -1104,14 +1106,14 @@ WHAT TRIGGERS A RADV FINDING:
 
 HIGHEST RADV RISK HCC CATEGORIES (V28 CY2026):
 - HCC 1 (HIV/AIDS): B20 — Requires infectious disease documentation
-- HCC 9/10 (Cancer): Oncology notes with stage, treatment plan, active/historical status
-- HCC 35/36 (Diabetes with complications): Must specify complication type (renal, neuro, ophtho)
-- HCC 52 (Dementia): Cognitive assessment, functional status, specialist note
-- HCC 85/86/87/88 (Heart failure): Echo results, EF%, specific type (systolic/diastolic)
-- HCC 96 (Atrial fibrillation): EKG or monitor report documenting arrhythmia
-- HCC 100 (Stroke/TIA): Imaging report (CT/MRI), neurologist note
-- HCC 111 (COPD): Spirometry (FEV1/FVC <0.70), pulmonologist note
-- HCC 134/135/136/137 (CKD): Labs showing GFR stage, nephrology documentation
+- HCC 17-23 (Cancer): Oncology notes with stage, treatment plan, active/historical status
+- HCC 36/37 (Diabetes with complications): Must specify complication type (renal, neuro, ophtho)
+- HCC 125-127 (Dementia): Cognitive assessment, functional status, specialist note
+- HCC 221-226 (Heart failure): Echo results, EF%, specific type (systolic/diastolic)
+- HCC 238 (Specified arrhythmias, including atrial fibrillation): EKG or monitor report documenting arrhythmia
+- HCC 249 (Ischemic stroke; TIA does not map): Imaging report (CT/MRI), neurologist note
+- HCC 280 (COPD): Spirometry (FEV1/FVC <0.70), pulmonologist note
+- HCC 326-329 (CKD stages 3-5): Labs showing GFR stage, nephrology documentation
 
 MEAT DOCUMENTATION CHECKLIST:
 For each HCC to survive RADV audit, medical record must contain:
@@ -1137,7 +1139,7 @@ PROACTIVE COMPLIANCE STRATEGIES:
 4. Encounter data validation before EDR submission
 5. Chase program for high-RAF members missing annual encounter""",
         "indication_text": "RADV audit risk adjustment data validation MEAT documentation HCC hierarchy annual audit PY2020 compliance overpayment extrapolation",
-        "coding_text": "RADV audit: HCC 1 B20, HCC 35/36 E10/E11 complications, HCC 52 G30, HCC 85-88 I50.x, HCC 96 I48.x, HCC 100 I63.x, HCC 111 J44.x",
+        "coding_text": "RADV audit: HCC 1 B20, HCC 36/37 E10/E11 complications, HCC 127 G30, HCC 224/226 I50.x, HCC 238 I48.x, HCC 249 I63.x, HCC 280 J44.x",
         "cpt_codes": json.dumps([]),
         "icd10_codes": json.dumps(["B20","E10.9","E11.9","G30.9","I50.9","I48.0","I63.9","J44.9"]),
         "specialties": json.dumps(["managed_care","compliance","risk_adjustment","coding"]),
@@ -1146,73 +1148,62 @@ PROACTIVE COMPLIANCE STRATEGIES:
 ]
 
 # V28 HCC seed data — real codes, real statuses
-V28_CODES = [
-    # Diabetes — major V28 changes
-    ("E11.9",  "Type 2 diabetes mellitus without complications",           "19",  "19",  1, 1, "Diabetes without Complication",          "standard"),
-    ("E11.65", "Type 2 diabetes with hyperglycemia",                       "19",  "19",  1, 1, "Diabetes without Complication",          "standard"),
-    ("E11.40", "Type 2 diabetes with diabetic neuropathy, unspecified",    "18",  "18",  1, 1, "Diabetes with Neurological Manifestation","medium"),
-    ("E11.22", "Type 2 diabetes with diabetic CKD stage 3",                "18",  "18",  1, 1, "Diabetes with Chronic Complication",     "high"),
-    ("E11.311","Type 2 diabetes with unspecified diabetic retinopathy",     None,  "18",  0, 1, "Diabetes with Ophthalmic Manifestation", "standard"),
-    ("E10.9",  "Type 1 diabetes mellitus without complications",           "19",  "19",  1, 1, "Diabetes without Complication",          "standard"),
-    ("E10.65", "Type 1 diabetes with hyperglycemia",                       "17",  "17",  1, 1, "Diabetes with Acute Complication",       "high"),
-    ("E13.9",  "Other specified diabetes mellitus without complications",  None,  "19",  0, 1, "Diabetes without Complication",          "standard"),
-    # Heart failure
-    ("I50.9",  "Heart failure, unspecified",                               None,  "85",  0, 1, "Heart Failure",                          "high"),
-    ("I50.23", "Acute on chronic systolic heart failure",                  "87",  "86",  1, 1, "Systolic Heart Failure",                 "critical"),
-    ("I50.43", "Acute on chronic combined systolic and diastolic HF",      "87",  "86",  1, 1, "Combined Systolic/Diastolic HF",         "critical"),
-    ("I50.32", "Chronic diastolic heart failure",                          "88",  "86",  1, 1, "Diastolic Heart Failure",                "high"),
-    ("I50.22", "Chronic systolic heart failure",                           "87",  "86",  1, 1, "Systolic Heart Failure",                 "high"),
-    # CKD
-    ("N18.3",  "Chronic kidney disease, stage 3 unspecified",              "137", "137", 1, 1, "Chronic Kidney Disease, Moderate",       "medium"),
-    ("N18.4",  "Chronic kidney disease, stage 4",                          "136", "136", 1, 1, "Chronic Kidney Disease, Severe",         "high"),
-    ("N18.5",  "Chronic kidney disease, stage 5",                          "135", "135", 1, 1, "Chronic Kidney Disease, Stage 5",        "critical"),
-    ("N18.6",  "End stage renal disease",                                  "134", "134", 1, 1, "End Stage Renal Disease",                "critical"),
-    ("N18.1",  "Chronic kidney disease, stage 1",                         None,  None,  0, 0, "CKD Stage 1 — Not HCC Mapped",           "standard"),
-    ("N18.2",  "Chronic kidney disease, stage 2",                         None,  None,  0, 0, "CKD Stage 2 — Not HCC Mapped",           "standard"),
-    # COPD
-    ("J44.9",  "COPD, unspecified",                                        None,  "111", 0, 1, "COPD",                                   "medium"),
-    ("J44.1",  "COPD with acute exacerbation",                             "111", "111", 1, 1, "COPD with Exacerbation",                 "high"),
-    ("J44.0",  "COPD with acute lower respiratory infection",              "111", "111", 1, 1, "COPD with Infection",                    "high"),
-    # Depression/Behavioral Health — V28 MAJOR CHANGES
-    ("F32.9",  "Major depressive disorder, unspecified",                   None,  "59",  0, 1, "Major Depression",                       "medium"),
-    ("F33.9",  "Major depressive disorder, recurrent, unspecified",        None,  "59",  0, 1, "Major Depression, Recurrent",            "medium"),
-    ("F32.0",  "Major depressive disorder, single episode, mild",          None,  "59",  0, 1, "Major Depression, Mild",                 "medium"),
-    ("F33.0",  "Major depressive disorder, recurrent, mild",               None,  "59",  0, 1, "Recurrent Depression, Mild",             "medium"),
-    ("F33.1",  "Major depressive disorder, recurrent, moderate",           "155", "59",  1, 1, "Recurrent Depression, Moderate",         "medium"),
-    ("F33.2",  "Major depressive disorder, recurrent, severe",             "155", "59",  1, 1, "Recurrent Depression, Severe",           "high"),
-    # Atrial Fibrillation
-    ("I48.0",  "Paroxysmal atrial fibrillation",                           "96",  "96",  1, 1, "Atrial Fibrillation/Flutter",            "medium"),
-    ("I48.11", "Longstanding persistent atrial fibrillation",              "96",  "96",  1, 1, "Atrial Fibrillation, Persistent",        "medium"),
-    ("I48.19", "Other persistent atrial fibrillation",                     "96",  "96",  1, 1, "Atrial Fibrillation, Persistent",        "medium"),
-    ("I48.20", "Chronic atrial fibrillation, unspecified",                 "96",  "96",  1, 1, "Atrial Fibrillation, Chronic",           "medium"),
-    # Stroke/Neurological
-    ("I63.9",  "Cerebral infarction, unspecified",                         "100", "100", 1, 1, "Ischemic Stroke",                        "critical"),
-    ("G35",    "Multiple sclerosis",                                        "78",  "78",  1, 1, "Multiple Sclerosis",                     "high"),
-    ("G20",    "Parkinson's disease",                                       "79",  "79",  1, 1, "Parkinson's Disease",                    "high"),
-    ("G30.9",  "Alzheimer's disease, unspecified",                          "52",  "52",  1, 1, "Dementia, Alzheimer's",                  "high"),
-    # Obesity
-    ("E66.9",  "Obesity, unspecified",                                     None,  None,  0, 0, "Obesity — Not V28 HCC Mapped",           "standard"),
-    ("E66.01", "Morbid obesity due to excess calories",                    "48",  "48",  1, 1, "Morbid Obesity",                         "medium"),
-    # Cancer
-    ("C34.10", "Malignant neoplasm, upper lobe bronchus/lung, unspec",    "9",   "9",   1, 1, "Lung Cancer",                            "critical"),
-    ("C50.911","Malignant neoplasm, breast, unspecified",                  "12",  "12",  1, 1, "Breast Cancer",                          "high"),
-    ("C18.9",  "Malignant neoplasm of colon, unspecified",                 "11",  "11",  1, 1, "Colorectal Cancer",                      "high"),
-    ("C61",    "Malignant neoplasm of prostate",                           "12",  "12",  1, 1, "Prostate Cancer",                        "high"),
-    # Rheumatoid Arthritis
-    ("M05.70", "Rheumatoid arthritis with rheumatoid factor, unspec",     "40",  "40",  1, 1, "Rheumatoid Arthritis",                   "medium"),
-    ("M06.9",  "Rheumatoid arthritis, unspecified",                        None,  "40",  0, 1, "Rheumatoid Arthritis, Unspecified",      "medium"),
-]
+def load_icd10_rows():
+    """Yield v28_hcc_codes rows from the CMS-derived map (see scripts/refresh_cms_data.py)."""
+    from v28_hcc_categories import V28_HCC_CATEGORIES as cats
+    order = ["critical", "high", "medium", "standard"]
+    with gzip.open(Path(__file__).parent / "cms" / "icd10_hcc_map.csv.gz", "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            v28, v24 = r["v28_hccs"], r["v24_hccs"]
+            hccs = [int(h) for h in v28.split(";") if h]
+            tier = min((cats[h]["severity"] for h in hccs), key=order.index, default="standard")
+            yield (r["icd10_code"], r["description"],
+                   v28.split(";")[0] or None, v24.split(";")[0] or None,
+                   v28 or None, v24 or None, int(bool(v28)), int(bool(v24)),
+                   " + ".join(cats[h]["desc"] for h in hccs) or None, tier)
+
+
+# Published in this repo's history, so it must never be accepted again.
+LEAKED_KEY_HASH = "8d5ac26ef32f60b78abb1278abd2ed6652a57fe0f9e005d83ec93b39d075c51c"
+ACCOUNT_TABLES = ("users", "api_keys", "audit_log")
+
+
+def export_accounts():
+    """Read accounts, keys and audit history so a rebuild refreshes reference data only."""
+    if not DB_PATH.exists():
+        return {}
+    old = sqlite3.connect(DB_PATH)
+    kept = {}
+    for table in ACCOUNT_TABLES:
+        if old.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+            cur = old.execute(f"SELECT * FROM {table}")
+            kept[table] = ([c[0] for c in cur.description], cur.fetchall())
+    old.close()
+    return kept
+
+
+def restore_accounts(conn, kept):
+    for table, (cols, rows) in kept.items():
+        conn.executemany(
+            f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", rows)
+    conn.execute("DELETE FROM api_keys WHERE key_hash=?", (LEAKED_KEY_HASH,))
+
 
 def build():
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-        print(f"Removed existing {DB_PATH}")
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    kept = export_accounts()
+    # Build beside the live file and swap at the end, so a failed build loses nothing
+    tmp = Path(f"{DB_PATH}.new")
+    tmp.unlink(missing_ok=True)
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(tmp)
     conn.executescript(SCHEMA)
 
     # Insert documents
     for doc in DOCUMENTS:
+        # LCD text here was hand-written and its IDs have not been confirmed on cms.gov
+        if doc["document_type"] == "lcd":
+            doc["title"] = "[UNVERIFIED] " + doc["title"]
         h = hashlib.sha256(doc["content_text"].encode()).hexdigest()
         conn.execute("""
             INSERT OR IGNORE INTO documents
@@ -1229,31 +1220,12 @@ def build():
             doc.get("confidence_score", 0.85), doc.get("effective_date","2024-01-01"), h
         ))
 
-    # Insert V28 seed codes
-    for row in V28_CODES:
-        conn.execute("""
-            INSERT OR IGNORE INTO v28_hcc_codes
-            (icd10_code, description, v28_hcc, v24_hcc, v28_pays, v24_pays, hcc_label, payment_tier)
-            VALUES (?,?,?,?,?,?,?,?)
-        """, row)
-
-    # Insert expanded V28 codes (~237 additional high-revenue codes)
-    try:
-        from v28_hcc_expanded import V28_CODES_EXPANDED, get_change_note
-        for row in V28_CODES_EXPANDED:
-            conn.execute("""
-                INSERT OR IGNORE INTO v28_hcc_codes
-                (icd10_code, description, v28_hcc, v24_hcc, v28_pays, v24_pays, hcc_label, payment_tier)
-                VALUES (?,?,?,?,?,?,?,?)
-            """, row)
-            note, rationale = get_change_note(row[0])
-            if note or rationale:
-                conn.execute("""
-                    UPDATE v28_hcc_codes SET v28_change_note=?, clinical_rationale=?
-                    WHERE icd10_code=?
-                """, (note, rationale, row[0]))
-    except ImportError:
-        pass  # Expanded module optional
+    conn.executemany("""
+        INSERT INTO v28_hcc_codes
+        (icd10_code, description, v28_hcc, v24_hcc, v28_hcc_all, v24_hcc_all,
+         v28_pays, v24_pays, hcc_label, payment_tier)
+        VALUES (?,?,?,?,?,?,?,?,?,?)
+    """, load_icd10_rows())
 
     # Seed V28 HCC category reference table
     try:
@@ -1330,7 +1302,23 @@ def build():
         (2026, "mips_hipaa_security_attestation_required", "true", "CMS-1832-F: MIPS eligible clinicians must attest to HIPAA Security Rule compliance — formal risk analysis + risk management plan required", "CY2026 Physician Fee Schedule CMS-1832-F"),
         (2026, "mips_max_negative_adjustment",       "-0.09",  "Maximum MIPS negative payment adjustment for low performers in CY2026: −9%", "CY2026 PFS CMS-1832-F"),
         # Part D redesign
-        (2026, "part_d_oop_cap_dollars",             "2000",   "Medicare Part D annual out-of-pocket cap: $2,000 (IRA; effective 2025, continuing 2026)", "Inflation Reduction Act / 2026 Part D Program Instructions"),
+        (2026, "part_d_oop_cap_dollars",             "2100",   "Medicare Part D annual out-of-pocket threshold for 2026: $2,100", "CMS 2026 Part D parameters"),
+        # CY2027 (payment year 2027, 2026 dates of service)
+        (2027, "norm_factor_cms_hcc_v28_part_c",     "1.079",  "2024 CMS-HCC V28 normalization factor (divide the raw score by this)", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_cms_hcc_v22_part_c",     "1.202",  "2017 CMS-HCC V22 normalization factor (PACE)", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_esrd_dialysis_v24",      "1.072",  "2023 ESRD dialysis normalization factor", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_esrd_dialysis_v21",      "1.145",  "2019 ESRD dialysis normalization factor (PACE)", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_esrd_graft_v24",         "1.119",  "2023 ESRD functioning graft normalization factor", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_esrd_graft_v21",         "1.209",  "2019 ESRD functioning graft normalization factor (PACE)", "CMS CY2027 Rate Announcement"),
+        (2027, "norm_factor_rxhcc_ma_pd",            "1.109",  "RxHCC MA-PD normalization factor", "CMS CY2027 implementation memo"),
+        (2027, "norm_factor_rxhcc_pdp",              "1.005",  "RxHCC PDP normalization factor", "CMS CY2027 implementation memo"),
+        (2027, "ma_coding_intensity_adjustment",     "0.059",  "5.90% MA coding pattern adjustment (statutory minimum)", "CMS CY2027 Rate Announcement"),
+        (2027, "non_pace_v28_blend_pct",             "1.00",   "Non-PACE MA: 100% V28", "CMS CY2027 implementation memo"),
+        (2027, "pace_v28_blend_pct",                 "0.50",   "PACE: 50% V28", "CMS CY2027 Rate Announcement"),
+        (2027, "pace_v22_blend_pct",                 "0.50",   "PACE: 50% V22", "CMS CY2027 Rate Announcement"),
+        (2027, "encounter_excluded_audio_only_telehealth", "true", "Diagnoses from audio-only encounters (modifier 93 or FQ on all eligible lines) are excluded", "CMS CY2027 implementation memo"),
+        (2027, "unlinked_chart_review_excluded",     "true",   "Diagnoses from unlinked chart review records are excluded for non-PACE plans, except members who switched MA organizations", "CMS CY2027 Rate Announcement"),
+        (2027, "part_d_oop_cap_dollars",             "2400",   "Medicare Part D annual out-of-pocket threshold for 2027: $2,400", "CMS CY2027 Part D parameters"),
         (2026, "part_d_m3p_available",               "true",   "Medicare Prescription Payment Plan (M3P): beneficiaries can spread Part D OOP costs in monthly installments", "2026 Part D Program Instructions"),
         (2026, "part_d_rxhcc_non_pace_record",       "2026 RxHCC V08 6",  "Non-PACE MA-PD RxHCC MOR/MMR record type for 2026", "2026 Part D Redesign Program Instructions"),
         (2026, "part_d_rxhcc_pace_records",          "2026 RxHCC V08 6/7", "PACE RxHCC MOR/MMR record types (records 6 and 7) for 2026", "2026 Part D Redesign Program Instructions"),
@@ -1354,17 +1342,12 @@ def build():
             VALUES (?,?,?,?,?)
         """, (config_year, config_key, config_value, description, source))
 
-    # Seed a demo API key
-    import secrets as s
-    demo_key = "cmg_demo_key_replace_in_production"
-    key_hash = hashlib.sha256(demo_key.encode()).hexdigest()
-    conn.execute("""
-        INSERT OR IGNORE INTO api_keys (key_hash, customer_name, tier, notes)
-        VALUES (?, 'CodeMed Demo', 'demo', 'Built-in demo key for testing')
-    """, (key_hash,))
-
+    restore_accounts(conn, kept)
     conn.commit()
     conn.close()
+    for suffix in ("-wal", "-shm"):
+        Path(f"{DB_PATH}{suffix}").unlink(missing_ok=True)
+    os.replace(tmp, DB_PATH)
 
     conn2 = sqlite3.connect(DB_PATH)
     v28_total   = conn2.execute("SELECT COUNT(*) FROM v28_hcc_codes").fetchone()[0]
@@ -1373,7 +1356,6 @@ def build():
     print(f"✅ nexusauth.db built at {DB_PATH}")
     print(f"   {len(DOCUMENTS)} LCD/NCD documents")
     print(f"   {v28_total} V28 HCC codes ({v28_rejected} rejected in V28)")
-    print(f"   Demo API key: {demo_key}")
 
 if __name__ == "__main__":
     build()

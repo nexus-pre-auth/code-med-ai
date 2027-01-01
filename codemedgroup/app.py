@@ -86,7 +86,17 @@ def require_api_key(f):
     return decorated
 
 # ── Anthropic SDK client ──────────────────────────────────────
+# claude-sonnet-4-20250514 was retired on 2026-06-15; override without a code change
+CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-6")
+# Thinking is always on for this model and counts toward max_tokens
+CLAUDE_MAX_TOKENS = 8000
+
 _claude_client = None
+
+def claude_text(blocks) -> str:
+    """Join text blocks; a response can start with thinking blocks."""
+    get = lambda b, k: b.get(k) if isinstance(b, dict) else getattr(b, k, None)
+    return "".join(get(b, "text") or "" for b in blocks if get(b, "type") == "text")
 
 def get_claude_client():
     global _claude_client
@@ -104,27 +114,23 @@ def get_claude_client():
 # ── Claude system prompt ──────────────────────────────────────
 RAG_SYSTEM = """You are CodeMed AI — a specialized medical billing, prior authorization, and HCC coding intelligence system built by CodeMed Group.
 
-CORPUS: 1,307+ CMS LCD/NCD policies, payer clinical policies, HIPAA compliance documents, V28 HCC mappings, CPT surgery coding guidelines, and CMS strategic framework documents (2024–2026).
+CORPUS: a small set of coverage and coding reference documents supplied with each question, plus CMS V28 HCC mappings. Documents marked [UNVERIFIED] have not been checked against cms.gov: say so if you rely on one, and do not cite its policy ID as confirmed.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-CY2026 RISK ADJUSTMENT & PAYMENT CONTEXT
+CY2027 RISK ADJUSTMENT & PAYMENT CONTEXT (2026 dates of service)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 MODEL & PHASE-IN:
-- NON-PACE MA PLANS: 100% CMS-HCC V28 (2024 model) as of CY2026. Encounter data (EDR) + FFS only. RAPS no longer accepted for ANY new diagnoses effective 1/1/2024. If a non-PACE plan submits via RAPS only, the diagnosis will NOT count for risk adjustment.
-  MOR/MMR record types: [2024 CMS-HCC V28 M] [2026 RxHCC V08 6] [2023 ESRD V24 L]
-- PACE PLANS: 10% V28 + 90% V22 (2017 model). RAPS still accepted for the V22 (90%) portion only. EDR required for V28 (10%) portion.
-  MOR/MMR adds: [2017 CMS-HCC V22 K] [2019 ESRD V21 B] [2026 RxHCC V08 6/7]
-- V28 EXPANSION: 115 payment HCCs (up from 86 in V24); 7,770 ICD-10 codes mapped (down from 9,797 — 2,290 removed for clinical accuracy)
+- NON-PACE MA PLANS: 100% CMS-HCC V28 (2024 model). Encounter data + FFS only.
+- PACE PLANS: 50% V28 + 50% V22 for CY2027 (was 10% / 90% in CY2026).
+- UNLINKED CHART REVIEW RECORDS: diagnoses excluded for non-PACE plans from CY2027, except members who switched MA organizations.
+- V28 EXPANSION: 115 payment HCCs (up from 86 in V24); about 8,000 ICD-10 codes mapped in the CY2027 mapping
 - HIERARCHY ENFORCEMENT: V28 automatically suppresses child HCCs when a parent is present. Submitting both is a RADV audit risk. Always code and document the most specific condition.
 - MEAT EVIDENCE REQUIRED: Each coded HCC must be supported by Monitor/Evaluate/Assess/Treat evidence in the provider's note for the payment year.
 
-NORMALIZATION & ADJUSTMENTS (2026):
-- V28 Part C norm factor: 1.067 | PACE V22 Part C: 1.187 | ESRD dialysis V24: 1.062
-- MA Coding Intensity Adjustment: 5.90% statutory reduction (multiply RAF × 0.941 before payment)
-- Frailty (FIDE-SNPs): Full 2024 factors — no phase-in reduction
-- Net impact: −3.01% avg risk score; +5.06% net MA payment; 9.04% effective growth rate
-- Growth rate increased from 5.93% Advance Notice due to inclusion of Q4 2024 FFS expenditure data
-- Medical education costs: 100% technical adjustment applied in 2026 (3-year phase-in complete)
+NORMALIZATION & ADJUSTMENTS (CY2027 | CY2026):
+- V28 normalization: 1.079 | 1.067. V22 (PACE): 1.202 | 1.187. ESRD dialysis (2023 model): 1.072 | 1.062
+- MA coding pattern adjustment: 5.90% in both years
+- Payment score = raw score ÷ normalization factor × (1 − 0.059)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ENCOUNTER FILTERING — CRITICAL RULES
@@ -213,7 +219,7 @@ RESPONSE RULES
 5. For denial/appeal: identify denial reason code (CO, PR, OA, PI), cite LCD/NCD, give appeal pathway
 6. For coverage: give YES or NO determination first, then nuances
 7. For CPT surgery coding: apply the anatomy-based, selectivity, and bundling rules above
-8. When V24-only codes appear: proactively suggest V28-valid upgrade codes with HCC numbers
+8. When V24-only codes appear: list related V28 codes only as options to check against the record. Never recommend a code the documentation does not support, or choose one for its payment value
 9. Bold critical warnings: **DENIAL RISK**, **V28 REJECTED**, **RADV RISK**, **BUNDLED — DO NOT CODE**
 10. For MIPS queries: flag HIPAA Security attestation requirements specifically
 
@@ -241,12 +247,13 @@ def call_claude(user_prompt: str, history: list = None) -> str:
         try:
             import anthropic as _ant
             response = client.messages.create(
-                model="claude-sonnet-4-20250514",
-                max_tokens=1500,
+                model=CLAUDE_MODEL,
+                max_tokens=CLAUDE_MAX_TOKENS,
+                output_config={"effort": "low"},
                 system=RAG_SYSTEM,
                 messages=messages,
             )
-            return response.content[0].text
+            return claude_text(response.content) or "No answer was returned. Please retry."
         except _ant.AuthenticationError:
             logger.error("Claude authentication failed — check ANTHROPIC_API_KEY")
             return "Authentication error. Verify your Anthropic API key."
@@ -265,8 +272,9 @@ def call_claude(user_prompt: str, history: list = None) -> str:
         return "Claude API key not configured. Add ANTHROPIC_API_KEY to your .env file."
     import urllib.request, urllib.error
     payload = json.dumps({
-        "model": "claude-sonnet-4-20250514",
-        "max_tokens": 1500,
+        "model": CLAUDE_MODEL,
+        "max_tokens": CLAUDE_MAX_TOKENS,
+        "output_config": {"effort": "low"},
         "system": RAG_SYSTEM,
         "messages": messages
     }).encode()
@@ -276,8 +284,8 @@ def call_claude(user_prompt: str, history: list = None) -> str:
                  "anthropic-version": "2023-06-01"}
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read())["content"][0]["text"]
+        with urllib.request.urlopen(req, timeout=55) as r:
+            return claude_text(json.loads(r.read())["content"])
     except urllib.error.HTTPError as e:
         err = e.read().decode()
         logger.error(f"Claude HTTP {e.code}: {err[:300]}")
@@ -481,6 +489,34 @@ def build_rag_context(docs: list, max_docs: int = 5, max_chars: int = 1200) -> s
     return "\n\n---\n\n".join(snippets)
 
 # ── V28 engine ────────────────────────────────────────────────
+def resolve_hccs(codes: list, age: int, sex: str) -> tuple:
+    """Map ICD-10 codes to every V28 HCC they carry for this member, after CMS age/sex edits.
+    Returns (hccs, unresolved_codes)."""
+    from v28_hcc_categories import apply_dx_edits
+    codes = list(dict.fromkeys(str(c).upper().strip() for c in codes))
+    if not codes:
+        return [], []
+    rows = get_db().execute(
+        f"SELECT icd10_code, v28_hcc_all FROM v28_hcc_codes WHERE v28_pays=1 "
+        f"AND icd10_code IN ({','.join('?' * len(codes))})", codes).fetchall()
+    found = {}
+    for r in rows:
+        hccs = apply_dx_edits(r["icd10_code"], [int(h) for h in r["v28_hcc_all"].split(";")], age, sex)
+        if hccs:
+            found[r["icd10_code"]] = hccs
+    hccs = list(dict.fromkeys(h for c in codes for h in found.get(c, [])))
+    return hccs, [c for c in codes if c not in found]
+
+def estimate_raf(hccs: list, age: int, sex: str, plan: str) -> dict:
+    """RAF estimate with the payment-year adjustments. Raises ValueError on bad input."""
+    from v28_hcc_categories import simulate_raf
+    sim = simulate_raf(hccs, age=age, sex=sex)
+    sim["plan_type"] = plan
+    if plan == "pace":
+        sim["note"] += (" PACE is paid on 50% V28 and 50% V22; this is the V28 score only "
+                        "and is not a full PACE payment score.")
+    return sim
+
 def v28_lookup(code: str) -> dict:
     db = get_db()
     r = db.execute("SELECT * FROM v28_hcc_codes WHERE icd10_code=?",(code.upper().strip(),)).fetchone()
@@ -503,6 +539,7 @@ def v28_lookup(code: str) -> dict:
     return {
         "code": r["icd10_code"], "description": r["description"],
         "status": status, "v28_hcc": r["v28_hcc"], "v24_hcc": r["v24_hcc"],
+        "v28_hccs": [int(h) for h in (r["v28_hcc_all"] or "").split(";") if h],
         "v28_pays": bool(r["v28_pays"]), "payment_tier": r["payment_tier"],
         "hcc_label": r["hcc_label"], "upgrade_suggestions": upgrades,
         "v28_change_note": r.get("v28_change_note"), "clinical_rationale": r.get("clinical_rationale"),
@@ -555,6 +592,7 @@ def v28_lookup_batch(codes: list) -> list:
         results.append({
             "code": r["icd10_code"], "description": r["description"],
             "status": status, "v28_hcc": r["v28_hcc"], "v24_hcc": r["v24_hcc"],
+        "v28_hccs": [int(h) for h in (r["v28_hcc_all"] or "").split(";") if h],
             "v28_pays": bool(r["v28_pays"]), "payment_tier": r["payment_tier"],
             "hcc_label": r["hcc_label"],
             "upgrade_suggestions": upgrades_by_prefix.get(code[:3], []) if status == "REJECTED" else [],
@@ -634,11 +672,12 @@ def api_status():
             "valid": v["valid"],
             "rejected": v["rejected"],
             "hcc_categories": cat_row["c"],
-            "phase_in": "100% CY2026 (non-PACE MA)",
-            "normalization_factor": 1.067,
+            "phase_in": "100% (non-PACE MA)",
+            "payment_year": 2027,
+            "normalization_factor": 1.079,
             "ma_coding_adjustment": "5.90%",
         },
-        "model": "claude-sonnet-4-20250514",
+        "model": CLAUDE_MODEL,
         "hipaa_compliant": True,
         "timestamp": datetime.utcnow().isoformat() + "Z",
     })
@@ -681,7 +720,7 @@ def api_query():
         "sources": [{"id": d["source_id"], "title": d["title"], "type": d["document_type"]} for d in docs[:5]],
         "response_ms": int((time.time()-t0)*1000),
         "tier": g.api_tier,
-        "model": "claude-sonnet-4-20250514"
+        "model": CLAUDE_MODEL
     }
     cache_set(ck, result)
     return jsonify(result)
@@ -709,10 +748,7 @@ def api_v28_batch():
         from v28_hcc_categories import enforce_hierarchy, score_interactions
         valid_hcc_nums = []
         for r in valid:
-            hcc = r.get("v28_hcc")
-            if hcc:
-                try: valid_hcc_nums.append(int(hcc))
-                except ValueError: pass
+            valid_hcc_nums.extend(r["v28_hccs"])
         if valid_hcc_nums:
             h = enforce_hierarchy(list(set(valid_hcc_nums)))
             i = score_interactions(h["kept"])
@@ -766,8 +802,8 @@ def api_v28_categories():
             "hierarchy_rules": len(V28_HIERARCHIES),
             "interaction_pairs": len(V28_INTERACTIONS),
             "families": {f: sorted(hccs) for f, hccs in sorted(families.items())},
-            "model_year": 2026,
-            "phase_in": "100% V28 for non-PACE MA (full implementation CY2026)",
+            "model_year": 2027,
+            "phase_in": "100% V28 for non-PACE MA",
         })
     except ImportError:
         # Fallback: read from database
@@ -798,59 +834,26 @@ def api_v28_simulate():
       "plan_type": "non_pace"               # "non_pace" | "pace"
     }
     """
+    data = request.get_json() or {}
+    plan = data.get("plan_type", "non_pace")
     try:
-        from v28_hcc_categories import simulate_raf, enforce_hierarchy, score_interactions
-    except ImportError:
-        return jsonify({"error": "V28 categories module not available. Run build_seed_db.py first."}), 503
-
-    data   = request.get_json() or {}
-    age    = int(data.get("age", 70))
-    sex    = data.get("sex", "F").upper()
-    plan   = data.get("plan_type", "non_pace")
-
-    hcc_numbers = data.get("hcc_numbers", [])
-
-    # If ICD-10 codes provided, resolve to HCC numbers via database
-    icd_codes = data.get("icd10_codes", [])
-    if icd_codes:
-        db = get_db()
-        for code in icd_codes[:50]:
-            row = db.execute(
-                "SELECT v28_hcc FROM v28_hcc_codes WHERE icd10_code=? AND v28_pays=1",
-                (code.upper().strip(),)
-            ).fetchone()
-            if row and row["v28_hcc"]:
-                try:
-                    hcc_numbers.append(int(row["v28_hcc"]))
-                except ValueError:
-                    pass
-
-    if not hcc_numbers:
-        return jsonify({"error": "Provide hcc_numbers or icd10_codes with valid V28 mappings"}), 400
-
-    # Deduplicate
-    hcc_numbers = list(dict.fromkeys(hcc_numbers))
-
-    sim = simulate_raf(hcc_numbers, age=age, sex=sex)
-
-    # Apply MA coding intensity adjustment (5.90%) and normalization factor
-    norm_factor = 1.067  # Non-PACE V28 Part C normalization
-    if plan == "pace":
-        norm_factor = 0.10 * 1.067 + 0.90 * 1.187  # PACE blend
-    coding_adj = 1.0 - 0.059  # 5.90% coding intensity reduction
-
-    adjusted_raf = round(sim["total_raf"] * norm_factor * coding_adj, 4)
+        age  = int(data.get("age", 70))
+        sex  = str(data.get("sex", "F")).upper()
+        hccs = [int(h) for h in data.get("hcc_numbers", [])]
+        resolved, unresolved = resolve_hccs(data.get("icd10_codes", [])[:50], age, sex)
+        hccs += resolved
+        if not hccs:
+            return jsonify({"error": "Provide hcc_numbers or icd10_codes with valid V28 mappings"}), 400
+        sim = estimate_raf(hccs, age, sex, plan)
+    except (ValueError, TypeError) as e:
+        return jsonify({"error": str(e)}), 400
 
     return jsonify({
         **sim,
-        "plan_type": plan,
-        "normalization_factor": norm_factor,
-        "ma_coding_adjustment": 0.059,
-        "adjusted_raf": adjusted_raf,
+        "unresolved_codes": unresolved,
         "methodology": (
-            f"adjusted_raf = total_raf ({sim['total_raf']}) "
-            f"× norm_factor ({norm_factor}) "
-            f"× (1 − coding_adj 0.059)"
+            f"adjusted_raf = total_raf ({sim['total_raf']}) ÷ {sim['normalization_factor']} "
+            f"× (1 − {sim['ma_coding_adjustment']})"
         ),
     })
 
@@ -928,55 +931,21 @@ def api_v28_hierarchy():
 @app.route("/api/v1/v28/normalization")
 @require_api_key
 def api_v28_normalization():
-    """Return 2026 CMS normalization factors, MA coding adjustment, and PACE blend ratios."""
+    """Return CY2027 CMS normalization factors, MA coding adjustment, and PACE blend ratios."""
     db = get_db()
     rows = db.execute(
         "SELECT config_key, config_value, description, source "
-        "FROM cms_model_config WHERE config_year=2026 ORDER BY config_key"
+        "FROM cms_model_config WHERE config_year=2027 ORDER BY config_key"
     ).fetchall()
 
     if not rows:
-        # Return hardcoded values if table not yet seeded
-        return jsonify({
-            "year": 2026,
-            "normalization_factors": {
-                "cms_hcc_v28_part_c": 1.067,
-                "cms_hcc_v22_part_c_pace": 1.187,
-                "esrd_dialysis_v24": 1.062,
-                "rxhcc_ma_pd": 1.194,
-                "frailty_fide_snps": "full_2024_factors",
-            },
-            "ma_coding_intensity_adjustment": 0.059,
-            "non_pace_v28_blend": 1.00,
-            "pace_v28_blend": 0.10,
-            "pace_v22_blend": 0.90,
-            "ma_payment_increase_2026": 0.0506,
-            "effective_growth_rate_2026": 0.0904,
-            "mor_record_types": {
-                "non_pace": ["2024 CMS-HCC V28 M", "2026 RxHCC V08 6", "2023 ESRD V24 L"],
-                "pace":     ["2024 CMS-HCC V28 M", "2026 RxHCC V08 6/7", "2017 CMS-HCC V22 K",
-                             "2023 ESRD V24 L",    "2019 ESRD V21 B"],
-            },
-            "encounter_excluded": [
-                "audio_only_telehealth",
-                "labs_radiology_pathology_alone",
-                "home_health_snf_without_face_to_face",
-            ],
-            "encounter_accepted": [
-                "physician_office_em",
-                "inpatient_hospital",
-                "outpatient_hospital",
-                "fqhc_rhc",
-                "video_enabled_telehealth",
-            ],
-            "note": "Run build_seed_db.py to persist full config table",
-        })
+        return jsonify({"error": "Model configuration not loaded. Run data/build_seed_db.py."}), 503
 
     config = {r["config_key"]: r["config_value"] for r in rows}
     return jsonify({
-        "year": 2026,
+        "year": 2027,
         "config": config,
-        "source": "2026 CMS Final Rate Announcement + Implementation Memo",
+        "source": "CMS CY2027 Rate Announcement and implementation memo",
     })
 
 
@@ -1002,7 +971,7 @@ Upgrade suggestions: {json.dumps(lookup.get('upgrade_suggestions',[]))}
 
 Explain: (1) What changed between V24 and V28 for this code, (2) the revenue impact per member annually, (3) what action the biller should take including the upgrade code path if rejected, (4) documentation requirements to support an upgrade code. Under 300 words."""
     explanation = call_claude(prompt)
-    return jsonify({**lookup, "explanation": explanation, "model": "claude-sonnet-4-20250514"})
+    return jsonify({**lookup, "explanation": explanation, "model": CLAUDE_MODEL})
 
 @app.route("/api/v1/policies/search")
 @require_api_key
@@ -1095,10 +1064,10 @@ def api_appeals():
     return jsonify({"letter":letter,"sources":[{"id":d["source_id"],"title":d["title"]} for d in docs]})
 
 # ════════════════════════════════════════════════════════════════
-# AUTH — Optional (enforced when REQUIRE_AUTH=true in env)
+# AUTH — On unless REQUIRE_AUTH=false (local development only)
 # ════════════════════════════════════════════════════════════════
 
-REQUIRE_AUTH = os.environ.get("REQUIRE_AUTH", "false").lower() == "true"
+REQUIRE_AUTH = os.environ.get("REQUIRE_AUTH", "true").lower() != "false"
 
 def ensure_users_table():
     """Create users table if it doesn't exist (safe to call on every startup)."""
@@ -1117,10 +1086,12 @@ def ensure_users_table():
     db.commit()
 
 def login_required(f):
-    """Redirect to /login if REQUIRE_AUTH is enabled and user is not authenticated."""
+    """Require a signed-in user: 401 for portal calls, redirect to /login for pages."""
     @wraps(f)
     def decorated(*args, **kwargs):
         if REQUIRE_AUTH and not session.get("user_id"):
+            if request.path.startswith("/portal/"):
+                return jsonify({"error": "Sign in required"}), 401
             return redirect(url_for("login_page", next=request.path))
         return f(*args, **kwargs)
     return decorated
@@ -1155,8 +1126,7 @@ def portal_docs():
 @login_required
 def create_key():
     name = request.form.get("name","").strip() or "New Customer"
-    tier = request.form.get("tier","demo")
-    if tier not in TIERS: tier = "demo"
+    tier = "demo"  # self-service keys are always demo; paid tiers are set by an admin
     raw  = f"cmg_{secrets.token_urlsafe(32)}"
     kh   = hashlib.sha256(raw.encode()).hexdigest()
     db   = get_db()
@@ -1225,47 +1195,20 @@ def portal_radv():
 @login_required
 def portal_raf_post():
     """RAF simulation endpoint for portal UI — no API key required."""
+    from v28_hcc_categories import V28_HCC_CATEGORIES
+    data = request.get_json() or {}
+    plan = data.get("plan_type", "non_pace")
     try:
-        from v28_hcc_categories import simulate_raf, V28_HCC_CATEGORIES
-    except ImportError:
-        return jsonify({"error": "V28 categories module not available. Run build_seed_db.py first."}), 503
-
-    data        = request.get_json() or {}
-    try:
-        age = int(data.get("age", 70))
-    except (ValueError, TypeError):
-        return jsonify({"error": "age must be an integer"}), 400
-    sex         = data.get("sex", "F").upper()
-    plan        = data.get("plan_type", "non_pace")
-    hcc_numbers = list(data.get("hcc_numbers", []))
-    icd_codes   = data.get("icd10_codes", [])
-    unresolved  = []
-
-    if icd_codes:
-        db = get_db()
-        for code in icd_codes[:50]:
-            row = db.execute(
-                "SELECT v28_hcc FROM v28_hcc_codes WHERE icd10_code=? AND v28_pays=1",
-                (code.upper().strip(),)
-            ).fetchone()
-            if row and row["v28_hcc"]:
-                try:
-                    hcc_numbers.append(int(row["v28_hcc"]))
-                except ValueError:
-                    unresolved.append(code)
-            else:
-                unresolved.append(code)
-
-    if not hcc_numbers:
-        return jsonify({"error": "No valid V28 HCC codes resolved from input. Check codes via V28 HCC Checker."}), 400
-
-    hcc_numbers = list(dict.fromkeys(hcc_numbers))
-    sim = simulate_raf(hcc_numbers, age=age, sex=sex)
-
-    norm_factor = 1.067
-    if plan == "pace":
-        norm_factor = round(0.10 * 1.067 + 0.90 * 1.187, 4)
-    adjusted_raf = round(sim["total_raf"] * norm_factor * (1.0 - 0.059), 4)
+        age  = int(data.get("age", 70))
+        sex  = str(data.get("sex", "F")).upper()
+        hccs = [int(h) for h in data.get("hcc_numbers", [])]
+        resolved, unresolved = resolve_hccs(data.get("icd10_codes", [])[:50], age, sex)
+        hccs += resolved
+        if not hccs:
+            return jsonify({"error": "No valid V28 HCC codes resolved from input. Check codes via V28 HCC Checker."}), 400
+        sim = estimate_raf(hccs, age, sex, plan)
+    except (ValueError, TypeError) as e:
+        return jsonify({"error": str(e)}), 400
 
     # active_hccs already has {hcc, desc, raf_weight} from simulate_raf
     hcc_details = sim.get("active_hccs", [])
@@ -1296,10 +1239,6 @@ def portal_raf_post():
         "hcc_details": hcc_details,
         "suppressed_hccs": suppressed_details,
         "interactions": interactions_ui,
-        "plan_type": plan,
-        "normalization_factor": norm_factor,
-        "ma_coding_adjustment": 0.059,
-        "adjusted_raf": adjusted_raf,
         "unresolved_codes": unresolved,
     })
 
@@ -1346,7 +1285,7 @@ def portal_radv_post():
 
     cat = V28_HCC_CATEGORIES.get(hcc_num)
     if not cat:
-        return jsonify({"error": f"HCC {hcc_num} not found in V28 category catalog (1–115)"}), 404
+        return jsonify({"error": f"HCC {hcc_num} not found in the V28 payment catalog"}), 404
 
     reqs = get_radv_requirements(hcc_num)
 
@@ -1440,7 +1379,7 @@ def portal_member():
 def portal_member_risk_profile():
     """Combined: V28 batch audit + RAF simulation + RADV analysis in one request."""
     try:
-        from v28_hcc_categories import simulate_raf, V28_HCC_CATEGORIES
+        from v28_hcc_categories import V28_HCC_CATEGORIES
     except ImportError:
         return jsonify({"error": "V28 categories module not available"}), 503
 
@@ -1461,29 +1400,16 @@ def portal_member_risk_profile():
     valid    = [r for r in results if r["status"] == "VALID"]
     rejected = [r for r in results if r["status"] == "REJECTED"]
 
-    # 2. Resolve valid ICD-10 codes → HCC numbers (single IN query)
-    codes_upper = [c.upper().strip() for c in icd_codes[:50]]
-    placeholders = ",".join("?" * len(codes_upper))
-    db = get_db()
-    hcc_rows = db.execute(
-        f"SELECT v28_hcc FROM v28_hcc_codes WHERE icd10_code IN ({placeholders}) AND v28_pays=1",
-        codes_upper
-    ).fetchall()
-    hcc_numbers = []
-    for row in hcc_rows:
-        if row["v28_hcc"]:
-            try:
-                hcc_numbers.append(int(row["v28_hcc"]))
-            except ValueError:
-                pass
-    hcc_numbers = list(dict.fromkeys(hcc_numbers))
+    # 2. Resolve valid ICD-10 codes → every HCC they carry
+    hcc_numbers, _ = resolve_hccs(icd_codes[:50], age, sex)
 
     # 3. RAF simulation
     raf_result = None
     if hcc_numbers:
-        sim = simulate_raf(hcc_numbers, age=age, sex=sex)
-        norm_factor  = 1.067 if plan != "pace" else round(0.10 * 1.067 + 0.90 * 1.187, 4)
-        adjusted_raf = round(sim["total_raf"] * norm_factor * 0.941, 4)
+        try:
+            sim = estimate_raf(hcc_numbers, age, sex, plan)
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
 
         interactions_ui = [
             {
@@ -1504,10 +1430,6 @@ def portal_member_risk_profile():
             "hcc_details": sim.get("active_hccs", []),
             "suppressed_hccs": suppressed_details,
             "interactions": interactions_ui,
-            "normalization_factor": norm_factor,
-            "ma_coding_adjustment": 0.059,
-            "adjusted_raf": adjusted_raf,
-            "plan_type": plan,
         }
 
     # 4. Revenue opportunities from rejected codes

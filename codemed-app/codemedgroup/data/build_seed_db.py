@@ -606,15 +606,6 @@ def build():
             VALUES (?,?,?,?,?,?,?,?)
         """, row)
 
-    # Seed a demo API key
-    import secrets as s
-    demo_key = "cmg_demo_key_replace_in_production"
-    key_hash = hashlib.sha256(demo_key.encode()).hexdigest()
-    conn.execute("""
-        INSERT OR IGNORE INTO api_keys (key_hash, customer_name, tier, notes)
-        VALUES (?, 'CodeMed Demo', 'demo', 'Built-in demo key for testing')
-    """, (key_hash,))
-
     conn.commit()
     conn.close()
 
@@ -624,7 +615,6 @@ def build():
     print(f"✅ nexusauth.db built at {DB_PATH}")
     print(f"   {doc_count} LCD/NCD documents")
     print(f"   {v28_count} V28 HCC codes ({rejected} rejected in V28)")
-    print(f"   Demo API key: {demo_key}")
 
 if __name__ == "__main__":
     build()

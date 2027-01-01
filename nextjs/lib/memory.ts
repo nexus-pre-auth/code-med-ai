@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { CLAUDE_MODEL } from './claude'
 import type { Message } from './supabase'
 
 export async function getRecentSessionSummary(
@@ -35,8 +36,9 @@ export async function generateSessionSummary(
 
   try {
     const res = await anthropic.messages.create({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 80,
+      model: CLAUDE_MODEL,
+      max_tokens: 2000, // includes thinking
+      output_config: { effort: 'low' },
       messages: [
         {
           role: 'user',
@@ -45,8 +47,7 @@ export async function generateSessionSummary(
       ],
     })
 
-    const block = res.content[0]
-    return block.type === 'text' ? block.text : ''
+    return res.content.map((b) => (b.type === 'text' ? b.text : '')).join('')
   } catch (err) {
     console.error('Summary generation error:', err)
     return ''

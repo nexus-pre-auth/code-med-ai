@@ -106,7 +106,7 @@ select option{background:var(--surface2)}
     <a href="/docs" class="nav-item"><span class="nav-icon">◫</span>API Docs &amp; Keys<span class="nav-badge">API</span></a>
   </div>
   <div class="sidebar-footer">
-    <span class="status-dot"></span><span class="status-text">V28 2026 phase-in complete</span>
+    <span class="status-dot"></span><span class="status-text">V28 payment year 2027</span>
   </div>
 </nav>
 
@@ -114,7 +114,7 @@ select option{background:var(--surface2)}
   <div class="topbar">
     <div>
       <div class="page-title">◎ RAF Score Simulator</div>
-      <div class="page-sub">CY2026 V28 · Hierarchy enforcement · Interaction bonuses · Normalization applied</div>
+      <div class="page-sub">PY2027 V28 · Hierarchy enforcement · Interaction bonuses · Normalization applied</div>
     </div>
   </div>
 
@@ -158,7 +158,7 @@ select option{background:var(--surface2)}
             <div class="form-label">Plan Type</div>
             <select id="plan-input">
               <option value="non_pace">Non-PACE MA (100% V28)</option>
-              <option value="pace">PACE (10% V28 + 90% V22)</option>
+              <option value="pace">PACE (V28 half only)</option>
             </select>
           </div>
         </div>
@@ -254,8 +254,8 @@ function renderResult(d, plan, age, sex) {
   // Summary stats
   const suppressedCount = (d.suppressed_hccs || []).length;
   const interactionBonus = (d.interaction_raf || 0).toFixed(4);
-  const normFactor = d.normalization_factor || 1.067;
-  const planLabel  = plan === 'pace' ? 'PACE (10% V28 + 90% V22)' : 'Non-PACE MA (100% V28)';
+  const normFactor = d.normalization_factor || 1.079;
+  const planLabel  = plan === 'pace' ? 'PACE (V28 half only)' : 'Non-PACE MA (100% V28)';
 
   // HCC rows — kept
   const keptRows = (d.hcc_details || []).map(h => `
@@ -301,7 +301,7 @@ function renderResult(d, plan, age, sex) {
           <div class="raf-score-adj-label">Adjusted RAF (post-normalization &amp; coding adj)</div>
           <div class="raf-score-adj">${adjRaf.toFixed(4)}</div>
           <div style="margin-top:4px;font-size:11px;color:var(--muted);font-family:var(--mono)">
-            × ${normFactor} norm · × 0.941 coding adj (5.90%)
+            ÷ ${normFactor} norm · × 0.941 coding adj (5.90%)
           </div>
         </div>
       </div>
@@ -309,8 +309,9 @@ function renderResult(d, plan, age, sex) {
         <span class="hl">${demoRaf.toFixed(4)}</span> demo
         + <span class="hl">${hccRaf.toFixed(4)}</span> HCC weights
         + <span class="hl">${intRaf.toFixed(4)}</span> interactions
+        + <span class="hl">${(d.hcc_count_raf || 0).toFixed(4)}</span> HCC count
         = <span class="hl">${totalRaf.toFixed(4)}</span> raw RAF
-        × <span class="hl-cyan">${normFactor}</span> norm
+        ÷ <span class="hl-cyan">${normFactor}</span> norm
         × <span class="hl-cyan">0.941</span> coding adj
         = <span class="hl-cyan">${adjRaf.toFixed(4)}</span> adjusted RAF
       </div>

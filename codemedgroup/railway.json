@@ -4,7 +4,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "python data/build_seed_db.py && gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60",
+    "startCommand": "python data/build_seed_db.py && gunicorn app:app --preload --bind 0.0.0.0:$PORT --workers 2 --timeout 60",
     "healthcheckPath": "/api/v1/status",
     "restartPolicyType": "ON_FAILURE"
   }
